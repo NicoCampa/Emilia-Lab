@@ -1,23 +1,12 @@
-import Image from "next/image";
-import { cn } from "@/lib/utils";
+import { Asterisk } from "lucide-react";
 
-export function BrandMark({ className }: { className?: string }) {
+export function BrandMark({ className = "" }: { className?: string }) {
   return (
-    <span
-      aria-label="Emilia Lab"
-      className={cn(
-        "relative inline-flex h-9 w-[4.9rem] overflow-hidden rounded-[3px] bg-leaf shadow-sm ring-1 ring-leaf/20",
-        className
-      )}
-    >
-      <Image
-        alt=""
-        aria-hidden="true"
-        className="object-cover object-[50%_55%]"
-        fill
-        sizes="96px"
-        src="/emilia-logo.png"
-      />
+    <span className={`brand ${className}`}>
+      <Asterisk aria-hidden="true" strokeWidth={2.7} />
+      <span>
+        emilia lab<span className="sr-only"> — Home</span>
+      </span>
     </span>
   );
 }

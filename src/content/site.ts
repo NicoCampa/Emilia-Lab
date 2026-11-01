@@ -1,537 +1,470 @@
-import {
-  Bot,
-  ChartNoAxesCombined,
-  FlaskConical,
-  Lightbulb,
-  Megaphone,
-  PenTool,
-  Rocket,
-  SearchCheck,
-  Sparkles,
-  UsersRound
-} from "lucide-react";
-
 export type Language = "it" | "en";
 
-export const languages: Record<Language, string> = {
-  it: "IT",
-  en: "EN"
-};
+export const contactEmail = "nicolocampagnoli20@icloud.com";
+export const firstLessonUrl = "/learn/il-potere-del-contesto";
 
-export const navItems = [
-  { href: "/", key: "home" },
-  { href: "/about", key: "about" },
-  { href: "/team", key: "team" },
-  { href: "/join", key: "join" }
-] as const;
-
-export const applicationFormUrl = "https://forms.gle/QRecJSFUnqPtNsZt9";
-
-export const iconMap = {
-  bot: Bot,
-  chart: ChartNoAxesCombined,
-  flask: FlaskConical,
-  lightbulb: Lightbulb,
-  megaphone: Megaphone,
-  pen: PenTool,
-  rocket: Rocket,
-  search: SearchCheck,
-  sparkles: Sparkles,
-  users: UsersRound
-};
+export function earlyAccessUrl(language: Language) {
+  const subject =
+    language === "it"
+      ? "Emilia Plus — accesso anticipato"
+      : "Emilia Plus — early access";
+  const body =
+    language === "it"
+      ? "Ciao Emilia Lab,\nvorrei sapere quando sarà disponibile Emilia Plus.\n\nIl mio obiettivo con l’AI è: "
+      : "Hi Emilia Lab,\nI’d like to know when Emilia Plus becomes available.\n\nMy goal with AI is: ";
+  return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 export const siteContent = {
   it: {
     meta: {
-      title: "Emilia Lab | Student-led AI initiative",
+      title: "Emilia Lab — L’AI si impara. Facendola.",
       description:
-        "Emilia Lab è un'iniziativa studentesca sull'intelligenza artificiale, con focus su contenuti, prototipi, benchmark e sperimentazione per il contesto italiano."
+        "Impara a capire, usare e costruire con l’intelligenza artificiale. Lezioni brevi in italiano, esperimenti guidati e un primo percorso gratuito.",
     },
     nav: {
-      home: "Home",
-      about: "About",
-      whatWeDo: "Cosa facciamo",
-      team: "Team",
-      join: "Join us"
+      paths: "Percorsi",
+      playground: "Playground",
+      method: "Come funziona",
+      membership: "Membership",
+      start: "Inizia gratis",
+      open: "Apri menu",
+      close: "Chiudi menu",
     },
-    common: {
-      joinCta: "Candidati",
-      followCta: "Segui il progetto",
-      learnMore: "Scopri di più",
-      exploreWork: "Esplora le aree",
-      backHome: "Torna alla home"
+    hero: {
+      title: "L’AI si impara.",
+      accent: "Facendola.",
+      body: "Capisci i modelli, sperimenta e costruisci competenze. Il tuo percorso nell’intelligenza artificiale, in italiano.",
+      start: "Inizia la lezione gratuita",
+      explore: "Esplora i percorsi",
+      note: "Nessuna carta. Solo curiosità.",
+      lesson: "Il potere del contesto",
+      features: ["Lezioni brevi", "Esperimenti pratici", "Tutto in italiano"],
     },
-    home: {
-      hero: {
-        eyebrow: "Student-led AI initiative",
-        title: "Emilia Lab",
-        subtitle:
-          "Esploriamo come l'AI può essere capita e usata nel contesto italiano attraverso contenuti, prototipi, benchmark e sperimentazione.",
-        primaryCta: "Unisciti al lab",
-        secondaryCta: "Cosa facciamo",
-        signal: "AI nel contesto italiano",
-        location: "Bologna",
-        proof: ["AI applicata", "Prototipi rapidi", "Benchmark indipendenti"]
-      },
-      intro: {
-        label: "In breve",
-        title: "Un laboratorio studentesco per capire, costruire e condividere AI.",
-        body:
-          "Emilia Lab nasce come spazio operativo per studenti e giovani builder: analizziamo trend, testiamo strumenti, creiamo prototipi e trasformiamo l'AI in casi d'uso comprensibili per il contesto italiano."
-      },
-      focusTitle: "Le aree di lavoro",
-      focusSubtitle:
-        "Quattro anime complementari: costruire, misurare, raccontare e far crescere una community attiva.",
-      focusAreas: [
+    paths: {
+      title: "Dalla curiosità\nalla competenza.",
+      body: "Un passo alla volta. Parti dalle basi, poi scegli cosa vuoi creare.",
+      start: "Inizia il percorso",
+      program: "Scopri il programma",
+      available: "3 lezioni · Gratuito",
+      soon: "In preparazione",
+      items: [
         {
-          icon: "rocket",
-          title: "Engineering - Prototyping",
+          title: "Capire l’AI",
           description:
-            "Costruiamo demo, micro-prodotti e workflow per validare rapidamente idee e applicazioni AI.",
-          points: ["MVP e agenti", "Tool interni", "Demo per contenuti"]
+            "Modelli, prompt e risposte da verificare. Le basi per iniziare con consapevolezza.",
+          topics: [
+            "Il potere del contesto",
+            "Scegliere un modello",
+            "Verificare le risposte",
+          ],
         },
         {
-          icon: "search",
-          title: "Engineering - Research & Benchmarking",
+          title: "Usare l’AI",
           description:
-            "Testiamo modelli, tool e pattern applicativi con benchmark chiari e riproducibili.",
-          points: ["Valutazioni pratiche", "Comparazioni di tool", "Report tecnici"]
+            "Dai documenti alla ricerca: porta l’AI nelle cose che fai ogni giorno.",
+          topics: [
+            "Lavorare con i documenti",
+            "Ricerca e fonti",
+            "Un workflow da riutilizzare",
+          ],
         },
         {
-          icon: "megaphone",
-          title: "Social & Content",
+          title: "Costruire con l’AI",
           description:
-            "Trasformiamo ricerca e prototipi in contenuti accessibili, storytelling e format visuali.",
-          points: ["Copy e storytelling", "Format visuali", "Output editoriali"]
+            "API, automazioni e agenti. Trasforma un’idea nel tuo primo progetto.",
+          topics: [
+            "Le API, in pratica",
+            "Dai documenti a un assistente",
+            "La tua prima automazione",
+          ],
         },
-        {
-          icon: "users",
-          title: "Growth, Community & Events",
-          description:
-            "Facciamo crescere la community, costruiamo partnership e organizziamo momenti di incontro con studenti, builder e realtà dell'ecosistema AI.",
-          points: ["Community building", "Partnership", "Eventi e meetup"]
-        }
       ],
-      why: {
-        title: "Perché esiste Emilia Lab",
-        items: [
-          {
-            icon: "lightbulb",
-            title: "AI nel contesto italiano",
-            description:
-              "Raccogliamo esempi, test e applicazioni che possano essere utili a studenti, team e creator che guardano al contesto italiano."
-          },
-          {
-            icon: "flask",
-            title: "Metodo di lavoro",
-            description:
-              "Ogni idea viene osservata, provata e documentata, così da rendere il percorso più leggibile e discutibile."
-          },
-          {
-            icon: "users",
-            title: "Percorso condiviso",
-            description:
-              "Un posto per imparare lavorando insieme, con ruoli chiari e spazio per iniziativa personale."
-          }
-        ]
-      },
-      teamPreview: {
-        title: "Un team leggero, operativo e multidisciplinare",
-        body:
-          "Leadership, engineering, contenuto, community e partnership lavorano come un piccolo studio AI: pochi livelli, responsabilità distribuita e lavoro visibile.",
-        roles: [
-          "Leadership",
-          "Prototyping",
-          "Research & Benchmarking",
-          "Social & Content",
-          "Growth & Partnerships"
-        ]
-      },
-      finalCta: {
-        title: "Vuoi costruire Emilia Lab con noi?",
-        body:
-          "Stiamo cercando persone curiose, affidabili e interessate a contribuire con contenuti, benchmark, prototipi e community.",
-        primary: "Vedi come partecipare",
-        secondary: "Segui gli aggiornamenti"
-      }
     },
-    about: {
-      pageTitle: "About Emilia Lab",
-      pageIntro:
-        "Un'iniziativa studentesca che studia l'intelligenza artificiale nel contesto italiano attraverso contenuti, prototipi e sperimentazione.",
-      body:
-        "Emilia Lab esplora trend, strumenti e applicazioni dell'AI attraverso contenuti, prototipi, benchmarking e sperimentazione. L'obiettivo è creare un ambiente dove studenti e giovani builder possano imparare, costruire e condividere idee in modo aperto e ordinato.",
-      manifesto: [
-        "Partiamo da domande e casi d'uso chiari.",
-        "Costruiamo prototipi abbastanza piccoli da essere rapidi da testare e utili da discutere.",
-        "Cerchiamo di rendere i risultati leggibili per chi vuole capire meglio l'AI."
+    method: {
+      items: [
+        {
+          title: "Capisci",
+          body: "Parti dalle basi e costruisci un quadro chiaro.",
+        },
+        {
+          title: "Sperimenta",
+          body: "Prova con esempi concreti e mettiti in gioco.",
+        },
+        {
+          title: "Metti in pratica",
+          body: "Applica ciò che hai imparato nei tuoi progetti.",
+        },
       ],
-      principlesTitle: "Principi",
-      principles: [
-        {
-          icon: "sparkles",
-          title: "Chiarezza",
-          description:
-            "Ogni contenuto o prototipo dovrebbe aiutare qualcuno a capire meglio un tema, uno strumento o un caso d'uso."
-        },
-        {
-          icon: "chart",
-          title: "Metodo",
-          description:
-            "Separiamo opinioni, test e risultati. Quando misuriamo qualcosa, proviamo a rendere chiaro il metodo."
-        },
-        {
-          icon: "users",
-          title: "Approccio studentesco",
-          description:
-            "Veloci, curiosi e ambiziosi, ma con processi semplici e responsabilità chiare."
-        }
-      ]
     },
-    whatWeDo: {
-      pageTitle: "Cosa facciamo",
-      pageIntro:
-        "Emilia Lab lavora su contenuti, prototipi e ricerca applicata per esplorare usi pratici dell'AI.",
-      sections: [
-        {
-          icon: "rocket",
-          title: "Prototipi",
-          description:
-            "Sperimentiamo con agenti, automazioni, interfacce e workflow per validare casi d'uso AI in modo rapido.",
-          details: ["Demo interne", "Proof of concept", "Esperimenti con tool e API"]
-        },
-        {
-          icon: "search",
-          title: "Benchmarking",
-          description:
-            "Confrontiamo modelli e strumenti su task pratici, con criteri leggibili anche fuori da un contesto accademico.",
-          details: ["Test replicabili", "Valutazioni qualitative", "Report sintetici"]
-        },
-        {
-          icon: "megaphone",
-          title: "Media e community",
-          description:
-            "Creiamo format editoriali, contenuti social e opportunità di collaborazione con altri studenti e builder.",
-          details: ["Short-form content", "Guide pratiche", "Eventi e collaborazioni"]
-        },
-        {
-          icon: "users",
-          title: "Growth, partnership ed eventi",
-          description:
-            "Sviluppiamo la rete intorno a Emilia Lab attraverso community, partnership con realtà dell'ecosistema e momenti dal vivo o online.",
-          details: ["Community", "Partnership di ecosistema", "Eventi e meetup"]
-        }
+    playground: {
+      title: "Stessa domanda.\nNuove prospettive.",
+      body: "Confronta due risposte, osserva le differenze e impara cosa cambia quando aggiungi contesto.",
+      open: "Apri il playground",
+      label: "Esperimento guidato",
+      generic: "Prompt generico",
+      context: "Con contesto",
+      response: "Risposta",
+      disclosure: "Esempio didattico · Risposte preparate per l’esercizio",
+      question: "Quale risposta è più chiara per questo pubblico?",
+      choice: "Scegli la risposta",
+      feedback:
+        "Un buon confronto parte dai criteri: chiarezza, accuratezza e rispetto della richiesta. La tua preferenza è un punto di partenza, non una verifica dei fatti.",
+      scenarios: "Scegli un esperimento",
+      intro:
+        "Qui impari a osservare le risposte. Gli esempi sono preparati, così puoi concentrarti su cosa cambia: nessuna chiamata a modelli dal vivo.",
+      next: "Vuoi capire perché cambia?",
+      lesson: "Segui la lezione sul contesto",
+      takeaway: "Da osservare",
+      reset: "Ricomincia il confronto",
+    },
+    membership: {
+      title: "Una buona abitudine.\nNuove possibilità.",
+      body: "Il primo passo è gratuito. La membership ti accompagnerà nei successivi.",
+      note: "Stiamo costruendo Emilia Lab. Inizia oggi dalle lezioni gratuite.",
+      name: "Emilia Plus",
+      soon: "In arrivo",
+      month: "/ mese",
+      price: "Prezzo previsto al lancio.",
+      features: [
+        "Percorsi completi e nuovi progetti",
+        "Crediti per sperimentare con i modelli",
+        "Workshop di gruppo",
+        "Progressi e progetti in un unico posto",
       ],
-      rhythmTitle: "Ritmo operativo",
-      rhythm:
-        "Lavoriamo in cicli brevi: scegliamo un tema, costruiamo o testiamo qualcosa, sintetizziamo i risultati e pubblichiamo ciò che può essere utile alla community."
+      cta: "Richiedi accesso anticipato",
+      noPayment: "Nessun pagamento oggi. Si apre la tua app email.",
     },
-    team: {
-      pageTitle: "Team",
-      pageIntro:
-        "Una struttura chiara per permettere a persone diverse di contribuire senza appesantire il progetto.",
-      groups: [
+    faq: {
+      title: "Le domande, prima di iniziare.",
+      items: [
         {
-          title: "Leadership",
-          description:
-            "Definisce visione e direzione di Emilia Lab, coordina i diversi team, stabilisce priorità e assicura coerenza tra tutte le attività. Rappresenta l'iniziativa verso l'esterno e prende le decisioni strategiche finali.",
-          members: [{ name: "Nicolò Campagnoli", role: "Founder & Lead" }]
+          question: "Devo saper programmare?",
+          answer:
+            "No. Il percorso introduttivo parte da zero. Impari a scrivere richieste, confrontare risposte e riconoscere i limiti dei modelli. Il percorso per costruire con le API arriverà in seguito.",
         },
         {
-          title: "Engineering - Prototyping",
-          description:
-            "Costruisce demo AI, prototipi, agenti e piccoli strumenti sperimentali. Trasforma le idee in proof of concept tangibili e supporta la parte tecnica dell'iniziativa con sviluppo rapido e iterazione continua.",
-          members: [{ name: "Open role", role: "Prototype Builder" }]
+          question: "Posso iniziare gratuitamente?",
+          answer:
+            "Sì. Le tre lezioni introduttive e gli esperimenti guidati sono gratuiti, senza account e senza carta. I progressi si salvano solo in questo browser.",
         },
         {
-          title: "Engineering - Research & Benchmarking",
-          description:
-            "Valuta modelli, strumenti e workflow attraverso benchmark, test e confronti strutturati. Produce note tecniche, report e risultati utili a guidare esperimenti e contenuti.",
-          members: [{ name: "Open role", role: "AI Research Analyst" }]
+          question: "Le risposte del playground sono generate dal vivo?",
+          answer:
+            "Per ora no: sono esempi didattici preparati per mostrare le differenze tra le richieste e le risposte. L’accesso ai modelli dal vivo è previsto nella futura membership, con un limite di utilizzo chiaro.",
         },
-        {
-          title: "Social & Content",
-          description:
-            "Crea e gestisce l'output editoriale di Emilia Lab. Trasforma il lavoro tecnico in contenuti accessibili e coinvolgenti attraverso post, copy, storytelling e format visuali.",
-          members: [{ name: "Open role", role: "Content & Storytelling" }]
-        },
-        {
-          title: "Growth, Community & Ecosystem Partnerships",
-          description:
-            "Sviluppa la presenza di Emilia Lab, costruisce una community coinvolta, cura collaborazioni e partnership di ecosistema e aiuta a mantenere attiva la rete intorno al progetto.",
-          members: [{ name: "Open role", role: "Growth & Partnerships" }]
-        }
-      ]
-    },
-    join: {
-      pageTitle: "Join Us",
-      pageIntro:
-        "Se vuoi imparare costruendo e contribuire al progetto, Emilia Lab è aperto a nuovi profili.",
-      lookingForTitle: "Profili che cerchiamo",
-      lookingFor: [
-        "Studenti e giovani builder con curiosità forte per l'AI.",
-        "Persone capaci di portare avanti piccoli output con affidabilità.",
-        "Profili engineering, ricerca, social, growth, design o contenuto."
       ],
-      contactTitle: "Partecipa o segui il progetto",
-      contactBody:
-        "Compila il form per raccontarci chi sei, quale area ti interessa e come vorresti contribuire.",
-      primary: "Candidati",
-      secondary: "Segui Emilia Lab",
-      email: "nicolocampagnoli20@icloud.com"
+    },
+    learn: {
+      title: "Il tuo prossimo\npasso nell’AI.",
+      body: "Inizia con tre lezioni gratuite. Ogni concetto diventa un esperimento, ogni esperimento una competenza in più.",
+      intro: "Il tuo primo percorso",
+      course: "Capire l’AI",
+      description:
+        "Le basi per usare i modelli con più criterio. Tre lezioni brevi, un esperimento alla volta.",
+      progress: "Il tuo percorso",
+      completed: "completate",
+      start: "Inizia",
+      resume: "Riprendi",
+      review: "Ripassa",
+      minutes: "min",
+      free: "Gratuito",
+      reset: "Azzera i progressi",
+      saved:
+        "I progressi restano in questo browser. Nessun account necessario.",
+      upcoming: "E poi, scegli dove andare.",
+      program: "Il programma in preparazione",
+      availability:
+        "Questo percorso è in preparazione. Il programma potrà evolvere con i primi studenti.",
+      notify: "Chiedi aggiornamenti via email",
+      close: "Chiudi il programma",
+      complete: "Primo percorso completato.",
+      completeBody:
+        "Hai imparato a dare contesto, scegliere con criterio e verificare. Continua a sperimentare nel playground.",
+    },
+    lesson: {
+      back: "Tutti i percorsi",
+      course: "Capire l’AI",
+      lesson: "Lezione",
+      of: "di",
+      steps: ["Capisci", "Sperimenta", "Verifica"],
+      next: "Continua",
+      previous: "Indietro",
+      try: "Prova l’esperimento",
+      quiz: "Metti alla prova quello che hai capito.",
+      choose: "Scegli una risposta per vedere il feedback.",
+      correct: "Esatto. Hai colto il punto.",
+      retry: "Quasi. Prova a pensarci ancora.",
+      finish: "Completa la lezione",
+      done: "Lezione completata!",
+      doneBody:
+        "Un passo in più. Il tuo progresso è stato aggiornato in questo browser.",
+      nextLesson: "Prossima lezione",
+      allDone: "Vedi il tuo percorso",
+      read: "Il concetto, in breve",
+      experiment: "Ora prova tu.",
+      prepared: "Esempio didattico preparato: nessuna generazione dal vivo.",
+      takeaway: "Da portare con te",
+      position: "Passo",
+      progress: "Avanzamento della lezione",
     },
     footer: {
-      tagline: "Contenuti, prototipi e sperimentazione AI per il contesto italiano.",
-      location: "Student-led. Built in Italy.",
-      linksTitle: "Navigazione"
-    }
+      tagline: "L’intelligenza artificiale, un esperimento alla volta.",
+      contact: "Contatti",
+      privacy: "Privacy",
+      copyright: "Fatto in Italia, per chi vuole imparare.",
+      skip: "Vai al contenuto",
+    },
+    privacy: {
+      title: "I tuoi dati,\ncon semplicità.",
+      intro:
+        "Questa prima versione di Emilia Lab funziona senza account. Ecco cosa succede quando la usi.",
+      sections: [
+        {
+          title: "Progressi e lingua",
+          body: "Le lezioni completate e la lingua scelta vengono salvate nella memoria locale del tuo browser. Non vengono sincronizzate con un account. Puoi azzerare i progressi dalla pagina Percorsi o eliminare i dati del sito dal browser.",
+        },
+        {
+          title: "Esperimenti guidati",
+          body: "Il playground mostra esempi didattici già preparati. Le tue scelte restano nella pagina e non vengono inviate a fornitori di modelli AI.",
+        },
+        {
+          title: "Contatto e accesso anticipato",
+          body: "Il pulsante per l’accesso anticipato apre la tua app email. Nessun messaggio viene inviato automaticamente. Se ci scrivi, riceviamo l’indirizzo e il contenuto che scegli di inviare per rispondere alla tua richiesta.",
+        },
+        {
+          title: "Hosting",
+          body: "Il sito è ospitato su Vercel. L’erogazione del servizio può comportare il trattamento di dati tecnici di connessione da parte dell’hosting. In questa versione non abbiamo aggiunto strumenti di analisi pubblicitaria o di tracciamento marketing.",
+        },
+      ],
+      contact: "Per domande sui dati, scrivici a",
+    },
   },
   en: {
     meta: {
-      title: "Emilia Lab | Student-led AI initiative",
+      title: "Emilia Lab — Learn AI by doing.",
       description:
-        "Emilia Lab is a student-led artificial intelligence initiative focused on content, prototypes, benchmarks, and experimentation for the Italian context."
+        "Understand, use and build with artificial intelligence. Short lessons, guided experiments and a free introductory learning path.",
     },
     nav: {
-      home: "Home",
-      about: "About",
-      whatWeDo: "What we do",
-      team: "Team",
-      join: "Join us"
+      paths: "Learning paths",
+      playground: "Playground",
+      method: "How it works",
+      membership: "Membership",
+      start: "Start for free",
+      open: "Open menu",
+      close: "Close menu",
     },
-    common: {
-      joinCta: "Apply",
-      followCta: "Follow the project",
-      learnMore: "Learn more",
-      exploreWork: "Explore the areas",
-      backHome: "Back home"
-    },
-    home: {
-      hero: {
-        eyebrow: "Student-led AI initiative",
-        title: "Emilia Lab",
-        subtitle:
-          "We explore how AI can be understood and used in the Italian context through content, prototypes, benchmarking, and experimentation.",
-        primaryCta: "Join the lab",
-        secondaryCta: "What we do",
-        signal: "AI in the Italian context",
-        location: "Bologna",
-        proof: ["Applied AI", "Rapid prototypes", "Independent benchmarks"]
-      },
-      intro: {
-        label: "In short",
-        title: "A student lab to understand, build, and share AI.",
-        body:
-          "Emilia Lab is an operating space for students and young builders: we analyze trends, test tools, create prototypes, and translate AI into understandable use cases for the Italian context."
-      },
-      focusTitle: "Focus areas",
-      focusSubtitle:
-        "Four connected tracks: build, measure, communicate, and grow an active community.",
-      focusAreas: [
-        {
-          icon: "rocket",
-          title: "Engineering - Prototyping",
-          description:
-            "We build demos, micro-products, and workflows to validate AI ideas and applications quickly.",
-          points: ["MVPs and agents", "Internal tools", "Content demos"]
-        },
-        {
-          icon: "search",
-          title: "Engineering - Research & Benchmarking",
-          description:
-            "We test models, tools, and applied patterns with clear and reproducible benchmarks.",
-          points: ["Practical evaluations", "Tool comparisons", "Technical reports"]
-        },
-        {
-          icon: "megaphone",
-          title: "Social & Content",
-          description:
-            "We turn research and prototypes into accessible content, storytelling, and visual formats.",
-          points: ["Copy and storytelling", "Visual formats", "Editorial output"]
-        },
-        {
-          icon: "users",
-          title: "Growth, Community & Events",
-          description:
-            "We grow the community, build partnerships, and create moments for students, builders, and AI ecosystem players to meet.",
-          points: ["Community building", "Partnerships", "Events and meetups"]
-        }
+    hero: {
+      title: "AI is learned.",
+      accent: "By doing.",
+      body: "Understand models, experiment and build your skills. A hands-on path into artificial intelligence, made in Italy.",
+      start: "Start the free lesson",
+      explore: "Explore learning paths",
+      note: "No card. Just curiosity.",
+      lesson: "The power of context",
+      features: [
+        "Short lessons",
+        "Practical experiments",
+        "Learn at your pace",
       ],
-      why: {
-        title: "Why Emilia Lab exists",
-        items: [
-          {
-            icon: "lightbulb",
-            title: "AI in the Italian context",
-            description:
-              "We collect examples, tests, and applications that can be useful for students, teams, and creators working in the Italian context."
-          },
-          {
-            icon: "flask",
-            title: "A working method",
-            description:
-              "Every idea is observed, tested, and documented so the process stays easier to read, discuss, and improve."
-          },
-          {
-            icon: "users",
-            title: "A shared path",
-            description:
-              "A place to learn by working together, with clear roles and room for personal initiative."
-          }
-        ]
-      },
-      teamPreview: {
-        title: "A lean, hands-on, multidisciplinary team",
-        body:
-          "Leadership, engineering, content, community, and partnerships work like a small AI studio: few layers, distributed responsibility, and visible work.",
-        roles: [
-          "Leadership",
-          "Prototyping",
-          "Research & Benchmarking",
-          "Social & Content",
-          "Growth & Partnerships"
-        ]
-      },
-      finalCta: {
-        title: "Want to build Emilia Lab with us?",
-        body:
-          "We are looking for curious, reliable people interested in contributing to content, benchmarks, prototypes, and community.",
-        primary: "See how to join",
-        secondary: "Follow updates"
-      }
     },
-    about: {
-      pageTitle: "About Emilia Lab",
-      pageIntro:
-        "A student-led initiative focused on studying artificial intelligence in the Italian context through content, prototypes, and experimentation.",
-      body:
-        "Emilia Lab explores trends, tools, and AI applications through content, prototypes, benchmarking, and experimentation. The goal is to create an environment where students and young builders can learn, build, and share ideas in an open and structured way.",
-      manifesto: [
-        "We try to start from clear questions and use cases.",
-        "We build prototypes that are small enough to test quickly and useful enough to discuss.",
-        "We try to present results in a way that helps people understand AI more clearly."
+    paths: {
+      title: "From curiosity\nto capability.",
+      body: "One step at a time. Start with the basics, then choose what you want to create.",
+      start: "Start learning",
+      program: "Explore the syllabus",
+      available: "3 lessons · Free",
+      soon: "In development",
+      items: [
+        {
+          title: "Understand AI",
+          description:
+            "Models, prompts and answers worth checking. The foundations for a thoughtful start.",
+          topics: [
+            "The power of context",
+            "Choosing a model",
+            "Checking the answers",
+          ],
+        },
+        {
+          title: "Use AI",
+          description:
+            "From documents to research: bring AI into the things you do every day.",
+          topics: [
+            "Working with documents",
+            "Research and sources",
+            "A reusable workflow",
+          ],
+        },
+        {
+          title: "Build with AI",
+          description:
+            "APIs, automation and agents. Turn an idea into your first project.",
+          topics: [
+            "APIs in practice",
+            "An assistant for your documents",
+            "Your first automation",
+          ],
+        },
       ],
-      principlesTitle: "Principles",
-      principles: [
-        {
-          icon: "sparkles",
-          title: "Clarity",
-          description:
-            "Each piece of content or each prototype should help someone understand a topic, a tool, or a use case more clearly."
-        },
-        {
-          icon: "chart",
-          title: "Method",
-          description:
-            "We separate opinions, tests, and results. When we measure something, we try to make the method explicit."
-        },
-        {
-          icon: "users",
-          title: "Student-led energy",
-          description:
-            "Fast, curious, and ambitious, with simple processes and clear ownership."
-        }
-      ]
     },
-    whatWeDo: {
-      pageTitle: "What we do",
-      pageIntro:
-        "Emilia Lab works on content, prototypes, and applied research to explore practical uses of AI.",
-      sections: [
+    method: {
+      items: [
         {
-          icon: "rocket",
-          title: "Prototypes",
-          description:
-            "We experiment with agents, automations, interfaces, and workflows to validate AI use cases quickly.",
-          details: ["Internal demos", "Proofs of concept", "Tool and API experiments"]
+          title: "Understand",
+          body: "Start with the basics and build a clear picture.",
         },
         {
-          icon: "search",
-          title: "Benchmarking",
-          description:
-            "We compare models and tools on practical tasks, with criteria readable beyond an academic setting.",
-          details: ["Replicable tests", "Qualitative evaluations", "Concise reports"]
+          title: "Experiment",
+          body: "Explore real examples and try things for yourself.",
         },
         {
-          icon: "megaphone",
-          title: "Media and community",
-          description:
-            "We create editorial formats, social content, and collaboration opportunities with other students and builders.",
-          details: ["Short-form content", "Practical guides", "Events and collaborations"]
+          title: "Put it to work",
+          body: "Apply what you have learned to your own projects.",
         },
-        {
-          icon: "users",
-          title: "Growth, partnerships, and events",
-          description:
-            "We develop the network around Emilia Lab through community, ecosystem partnerships, and live or online moments.",
-          details: ["Community", "Ecosystem partnerships", "Events and meetups"]
-        }
       ],
-      rhythmTitle: "Operating rhythm",
-      rhythm:
-        "We work in short cycles: choose a topic, build or test something, synthesize the results, and publish what can help the community."
     },
-    team: {
-      pageTitle: "Team",
-      pageIntro:
-        "A clear structure that lets different people contribute without making the project heavy.",
-      groups: [
-        {
-          title: "Leadership",
-          description:
-            "Define the vision and direction of Emilia Lab, coordinate the different teams, set priorities, and ensure consistency across all activities. Represent the initiative externally and make final strategic decisions.",
-          members: [{ name: "Nicolò Campagnoli", role: "Founder & Lead" }]
-        },
-        {
-          title: "Engineering - Prototyping",
-          description:
-            "Build AI demos, prototypes, agents, and small experimental tools. Turn ideas into tangible proof-of-concepts and support the technical side of the initiative through rapid development and iteration.",
-          members: [{ name: "Open role", role: "Prototype Builder" }]
-        },
-        {
-          title: "Engineering - Research & Benchmarking",
-          description:
-            "Evaluate models, tools, and workflows through benchmarks, testing, and structured comparisons. Produce technical notes, reports, and findings that can guide experiments and content.",
-          members: [{ name: "Open role", role: "AI Research Analyst" }]
-        },
-        {
-          title: "Social & Content",
-          description:
-            "Create and manage the editorial output of Emilia Lab. Transform technical work into accessible, engaging content through posts, copy, storytelling, and visual content formats.",
-          members: [{ name: "Open role", role: "Content & Storytelling" }]
-        },
-        {
-          title: "Growth, Community & Ecosystem Partnerships",
-          description:
-            "Grow the visibility of Emilia Lab, foster an engaged community, develop collaborations and ecosystem partnerships, and help keep the project connected to the wider AI landscape.",
-          members: [{ name: "Open role", role: "Growth & Partnerships" }]
-        }
-      ]
+    playground: {
+      title: "Same question.\nNew perspectives.",
+      body: "Compare two answers, notice the differences and learn what changes when you add context.",
+      open: "Open the playground",
+      label: "Guided experiment",
+      generic: "Generic prompt",
+      context: "With context",
+      response: "Answer",
+      disclosure: "Educational example · Answers prepared for this exercise",
+      question: "Which answer is clearer for this audience?",
+      choice: "Choose answer",
+      feedback:
+        "A useful comparison starts with criteria: clarity, accuracy and following the request. Your preference is a starting point, not a fact-check.",
+      scenarios: "Choose an experiment",
+      intro:
+        "Learn to look closely at answers. These examples are prepared so you can focus on what changes: no live model calls are made.",
+      next: "Want to understand why it changes?",
+      lesson: "Take the context lesson",
+      takeaway: "What to notice",
+      reset: "Restart the comparison",
     },
-    join: {
-      pageTitle: "Join Us",
-      pageIntro:
-        "If you want to learn by building and contribute to the project, Emilia Lab is open to new profiles.",
-      lookingForTitle: "Who we are looking for",
-      lookingFor: [
-        "Students and young builders with strong curiosity for AI.",
-        "People who can move small outputs forward reliably.",
-        "Engineering, research, social, growth, design, or content profiles."
+    membership: {
+      title: "A good habit.\nNew possibilities.",
+      body: "The first step is free. Membership will help you take the next ones.",
+      note: "We’re building Emilia Lab. Start with the free lessons today.",
+      name: "Emilia Plus",
+      soon: "Coming soon",
+      month: "/ month",
+      price: "Planned launch price.",
+      features: [
+        "Complete paths and new projects",
+        "Credits to experiment with models",
+        "Group workshops",
+        "Your progress and projects in one place",
       ],
-      contactTitle: "Join or follow the project",
-      contactBody:
-        "Fill out the form to tell us who you are, which area interests you, and how you would like to contribute.",
-      primary: "Apply",
-      secondary: "Follow Emilia Lab",
-      email: "nicolocampagnoli20@icloud.com"
+      cta: "Request early access",
+      noPayment: "No payment today. Opens your email app.",
+    },
+    faq: {
+      title: "A few questions before you start.",
+      items: [
+        {
+          question: "Do I need to know how to code?",
+          answer:
+            "No. The introduction starts from scratch. Learn to write requests, compare answers and understand model limitations. A path for building with APIs will follow later.",
+        },
+        {
+          question: "Can I start for free?",
+          answer:
+            "Yes. The three introductory lessons and guided experiments are free, without an account or card. Your progress is saved only in this browser.",
+        },
+        {
+          question: "Are playground answers generated live?",
+          answer:
+            "Not yet. These are educational examples prepared to illustrate differences between prompts and answers. Live model access is planned for the future membership, with a clear usage allowance.",
+        },
+      ],
+    },
+    learn: {
+      title: "Your next\nstep into AI.",
+      body: "Start with three free lessons. Turn each concept into an experiment, and each experiment into a new skill.",
+      intro: "Your first learning path",
+      course: "Understand AI",
+      description:
+        "The foundations for using models thoughtfully. Three short lessons, one experiment at a time.",
+      progress: "Your learning path",
+      completed: "completed",
+      start: "Start",
+      resume: "Continue",
+      review: "Review",
+      minutes: "min",
+      free: "Free",
+      reset: "Reset progress",
+      saved: "Progress stays in this browser. No account needed.",
+      upcoming: "Then choose where to go.",
+      program: "The syllabus in development",
+      availability:
+        "This path is in development. The syllabus may evolve with our first learners.",
+      notify: "Ask for updates by email",
+      close: "Close syllabus",
+      complete: "First learning path complete.",
+      completeBody:
+        "You have learned to add context, choose thoughtfully and check answers. Keep experimenting in the playground.",
+    },
+    lesson: {
+      back: "All learning paths",
+      course: "Understand AI",
+      lesson: "Lesson",
+      of: "of",
+      steps: ["Understand", "Experiment", "Check"],
+      next: "Continue",
+      previous: "Back",
+      try: "Try the experiment",
+      quiz: "Put what you have learned to the test.",
+      choose: "Choose an answer to see feedback.",
+      correct: "Exactly. You’ve got it.",
+      retry: "Almost. Give it another thought.",
+      finish: "Complete lesson",
+      done: "Lesson complete!",
+      doneBody:
+        "One more step. Your progress has been updated in this browser.",
+      nextLesson: "Next lesson",
+      allDone: "View your learning path",
+      read: "The idea, in brief",
+      experiment: "Now try it yourself.",
+      prepared: "Prepared educational example: no live generation.",
+      takeaway: "Take this with you",
+      position: "Step",
+      progress: "Lesson progress",
     },
     footer: {
-      tagline: "Content, prototypes, and AI experimentation for the Italian context.",
-      location: "Student-led. Built in Italy.",
-      linksTitle: "Navigation"
-    }
-  }
-} as const;
-
-export type SiteContent = (typeof siteContent)[Language];
-export type IconName = keyof typeof iconMap;
+      tagline: "Artificial intelligence, one experiment at a time.",
+      contact: "Contact",
+      privacy: "Privacy",
+      copyright: "Made in Italy, for curious minds.",
+      skip: "Skip to content",
+    },
+    privacy: {
+      title: "Your data,\nkept simple.",
+      intro:
+        "This first version of Emilia Lab works without an account. Here is what happens when you use it.",
+      sections: [
+        {
+          title: "Progress and language",
+          body: "Completed lessons and your language preference are stored in your browser’s local storage. They are not synced to an account. Reset progress on the Learning paths page or clear the site data in your browser.",
+        },
+        {
+          title: "Guided experiments",
+          body: "The playground displays prepared educational examples. Your choices stay on the page and are not sent to AI model providers.",
+        },
+        {
+          title: "Contact and early access",
+          body: "The early-access button opens your email app. No message is sent automatically. If you write to us, we receive your address and the content you choose to send so we can answer your request.",
+        },
+        {
+          title: "Hosting",
+          body: "The website is hosted on Vercel. Serving the site may involve the hosting provider processing technical connection data. We have not added advertising analytics or marketing tracking tools in this version.",
+        },
+      ],
+      contact: "For questions about your data, write to",
+    },
+  },
+};

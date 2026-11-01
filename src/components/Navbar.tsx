@@ -3,134 +3,142 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
-import {
-  applicationFormUrl,
-  languages,
-  navItems,
-  type Language
-} from "@/content/site";
-import { useLanguage } from "@/components/LanguageProvider";
-import { cn } from "@/lib/utils";
+import { useEffect, useRef, useState } from "react";
+import { firstLessonUrl } from "@/content/site";
+import { useLanguage } from "./LanguageProvider";
+import { BrandMark } from "./BrandMark";
 
 export function Navbar() {
-  const pathname = usePathname();
   const { content, language, setLanguage } = useLanguage();
-  const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const links = [
+    { href: "/learn", label: content.nav.paths },
+    { href: "/playground", label: content.nav.playground },
+    { href: "/#method", label: content.nav.method },
+    { href: "/#membership", label: content.nav.membership },
+  ];
 
-  const closeMenu = () => setIsOpen(false);
+  useEffect(() => {
+    if (!open) return;
+    function close(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    }
+    function outside(event: PointerEvent) {
+      if (
+        event.target instanceof Node &&
+        !header.current?.contains(event.target)
+      )
+        setOpen(false);
+    }
+    document.addEventListener("keydown", close);
+    document.addEventListener("pointerdown", outside);
+    return () => {
+      document.removeEventListener("keydown", close);
+      document.removeEventListener("pointerdown", outside);
+    };
+  }, [open]);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-      <nav
-        aria-label="Primary"
-        className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto] items-center px-5 sm:px-6 md:grid-cols-[1fr_auto_1fr] lg:px-8"
-      >
-        <div className="hidden items-center gap-2 md:col-start-2 md:flex">
-          {navItems.map((item) => {
-            const active = pathname === item.href;
-
-            return (
-              <Link
-                className={cn(
-                  "pointer-events-auto rounded-full border border-white/70 bg-white/55 px-4 py-2 text-sm font-semibold text-graphite shadow-sm backdrop-blur-md transition hover:bg-lime/40 hover:text-ink",
-                  active && "border-lime/70 bg-lime/70 text-ink"
-                )}
-                href={item.href}
-                key={item.href}
-              >
-                {content.nav[item.key]}
-              </Link>
-            );
-          })}
-        </div>
-
-        <div className="hidden items-center justify-self-end gap-3 md:flex">
-          <LanguageSwitcher language={language} setLanguage={setLanguage} />
-          <a
-            className="pointer-events-auto rounded-full bg-lime px-5 py-2 text-sm font-bold text-ink shadow-sm transition hover:-translate-y-0.5 hover:bg-lime/80"
-            href={applicationFormUrl}
-            rel="noreferrer"
-            target="_blank"
+    <>
+      <a className="skip-link" href="#main-content">
+        {content.footer.skip}
+      </a>
+      <header className="site-header" ref={header}>
+        <div className="container header-inner">
+          <Link
+            href="/"
+            aria-label="Emilia Lab — Home"
+            onClick={() => setOpen(false)}
           >
-            {content.common.joinCta}
-          </a>
-        </div>
-
-        <button
-          aria-expanded={isOpen}
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          className="pointer-events-auto col-start-2 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/55 text-ink shadow-sm backdrop-blur-md md:hidden"
-          onClick={() => setIsOpen((value) => !value)}
-          type="button"
-        >
-          {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </nav>
-
-      {isOpen ? (
-        <div className="pointer-events-auto mx-5 grid rounded-lg border border-white/70 bg-white/92 shadow-soft backdrop-blur-xl transition-all duration-300 md:hidden">
-          <div className="overflow-hidden">
-            <div className="space-y-2 px-5 py-5">
-              {navItems.map((item) => (
-                <Link
-                  className={cn(
-                    "block rounded-lg px-4 py-3 text-base font-medium text-graphite transition hover:bg-lime/30 hover:text-ink",
-                    pathname === item.href && "bg-lime/50 text-ink"
-                  )}
-                  href={item.href}
-                  key={item.href}
-                  onClick={closeMenu}
+            <BrandMark />
+          </Link>
+          <nav
+            className="desktop-nav"
+            aria-label={
+              language === "it" ? "Navigazione principale" : "Main navigation"
+            }
+          >
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={pathname === link.href ? "page" : undefined}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="header-actions">
+            <div
+              className="language-switch"
+              role="group"
+              aria-label={language === "it" ? "Lingua" : "Language"}
+            >
+              {(["it", "en"] as const).map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  lang={item}
+                  aria-label={item === "it" ? "Italiano" : "English"}
+                  aria-pressed={language === item}
+                  onClick={() => setLanguage(item)}
                 >
-                  {content.nav[item.key]}
-                </Link>
+                  {item.toUpperCase()}
+                </button>
               ))}
-              <div className="flex items-center justify-between pt-3">
-                <LanguageSwitcher language={language} setLanguage={setLanguage} />
-                <a
-                  className="rounded-full bg-lime px-4 py-2 text-sm font-semibold text-ink"
-                  href={applicationFormUrl}
-                  onClick={closeMenu}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  {content.common.joinCta}
-                </a>
-              </div>
             </div>
+            <Link
+              className="button button-primary header-cta"
+              href={firstLessonUrl}
+            >
+              {content.nav.start}
+            </Link>
+            <button
+              className="menu-toggle"
+              ref={menuButton}
+              type="button"
+              aria-controls="mobile-navigation"
+              aria-expanded={open}
+              aria-label={open ? content.nav.close : content.nav.open}
+              onClick={() => setOpen(!open)}
+            >
+              {open ? <X size={23} /> : <Menu size={23} />}
+            </button>
           </div>
         </div>
-      ) : null}
-    </header>
-  );
-}
-
-function LanguageSwitcher({
-  language,
-  setLanguage
-}: {
-  language: Language;
-  setLanguage: (language: Language) => void;
-}) {
-  return (
-    <div
-      aria-label="Language switcher"
-      className="pointer-events-auto inline-flex rounded-full border border-white/70 bg-white/55 p-1 shadow-sm backdrop-blur-md"
-      role="group"
-    >
-      {(Object.keys(languages) as Language[]).map((item) => (
-        <button
-          className={cn(
-            "h-8 rounded-full px-3 text-xs font-bold transition",
-            language === item ? "bg-ink text-white" : "text-graphite hover:text-ink"
-          )}
-          key={item}
-          onClick={() => setLanguage(item)}
-          type="button"
-        >
-          {languages[item]}
-        </button>
-      ))}
-    </div>
+        {open ? (
+          <nav
+            className="mobile-nav"
+            id="mobile-navigation"
+            aria-label={
+              language === "it" ? "Navigazione mobile" : "Mobile navigation"
+            }
+          >
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              className="button button-primary"
+              href={firstLessonUrl}
+              onClick={() => setOpen(false)}
+            >
+              {content.nav.start}
+            </Link>
+          </nav>
+        ) : null}
+      </header>
+    </>
   );
 }

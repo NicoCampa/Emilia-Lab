@@ -1,5 +1,4 @@
-import { WhatWeDoPage } from "@/components/pages/WhatWeDoPage";
-
+import { redirect } from "next/navigation";
 export default function Page() {
-  return <WhatWeDoPage />;
+  redirect("/learn");
 }

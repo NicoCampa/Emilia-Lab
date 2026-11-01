@@ -6,7 +6,7 @@ import {
   useEffect,
   useMemo,
   useState,
-  type ReactNode
+  type ReactNode,
 } from "react";
 import { type Language, siteContent } from "@/content/site";
 
@@ -15,38 +15,36 @@ type LanguageContextValue = {
   setLanguage: (language: Language) => void;
   content: (typeof siteContent)[Language];
 };
-
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>("it");
-
   useEffect(() => {
-    const stored = window.localStorage.getItem("emilia-language");
-    if (stored === "it" || stored === "en") {
-      setLanguageState(stored);
+    try {
+      const stored = window.localStorage.getItem("emilia-language");
+      if (stored === "it" || stored === "en") setLanguageState(stored);
+    } catch {
+      /* The site also works when browser storage is unavailable. */
     }
   }, []);
-
-  const setLanguage = (nextLanguage: Language) => {
-    setLanguageState(nextLanguage);
-    window.localStorage.setItem("emilia-language", nextLanguage);
-    document.documentElement.lang = nextLanguage;
-  };
-
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
-
   const value = useMemo(
     () => ({
       language,
-      setLanguage,
-      content: siteContent[language]
+      content: siteContent[language],
+      setLanguage(next: Language) {
+        setLanguageState(next);
+        try {
+          window.localStorage.setItem("emilia-language", next);
+        } catch {
+          /* Keep the in-memory preference. */
+        }
+      },
     }),
-    [language]
+    [language],
   );
-
   return (
     <LanguageContext.Provider value={value}>
       {children}
@@ -56,10 +54,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
 export function useLanguage() {
   const value = useContext(LanguageContext);
-
-  if (!value) {
+  if (!value)
     throw new Error("useLanguage must be used within LanguageProvider");
-  }
-
   return value;
 }

@@ -1,5 +1,4 @@
-import { AboutPage } from "@/components/pages/AboutPage";
-
+import { redirect } from "next/navigation";
 export default function Page() {
-  return <AboutPage />;
+  redirect("/#method");
 }
