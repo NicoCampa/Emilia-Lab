@@ -1,113 +1,231 @@
 "use client";
 
-import Image from "next/image";
-import { BookOpen, FileText, FlaskConical, Play } from "lucide-react";
+import { useState } from "react";
 import Link from "next/link";
-import { firstLessonUrl } from "@/content/site";
-import { Button } from "../Button";
-import { useLanguage } from "../LanguageProvider";
-import { LearningPaths } from "../LearningPaths";
-import { ModelComparison } from "../ModelComparison";
-import { Membership } from "../Membership";
+import Image from "next/image";
+import { ArrowDown, ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
+import { services, serviceUrl, toolUrl } from "@/content/studio";
+import { useLanguage, useCopy } from "../LanguageProvider";
+import { ToolLinks } from "../studio/StudioLinks";
 
-const featureIcons = [FileText, FlaskConical, BookOpen];
-
-export function HomePage() {
-  const { content } = useLanguage();
-  const hero = content.hero;
+function Landscapes() {
+  const t = useCopy();
+  const [slide, show] = useState(0);
+  const scenes = [
+    [
+      "colli",
+      t("Casale tra le colline emiliane", "Farmhouse in the hills of Emilia"),
+    ],
+    [
+      "mare",
+      t(
+        "Ombrelloni sulla riviera romagnola",
+        "Beach umbrellas on the Adriatic coast",
+      ),
+    ],
+    [
+      "torri",
+      t("Le torri di Bologna al crepuscolo", "Bologna’s towers at twilight"),
+    ],
+  ];
   return (
-    <>
-      <section className="hero-section" aria-labelledby="hero-title">
-        <div className="container">
-          <div className="hero-layout">
-            <div className="hero-copy">
-              <h1 id="hero-title">
-                {hero.title}
-                <span>{hero.accent}</span>
-              </h1>
-              <p>{hero.body}</p>
-              <div className="hero-actions">
-                <Button href={firstLessonUrl}>{hero.start}</Button>
-                <Button href="/learn" variant="text" arrow={false}>
-                  {hero.explore}
-                </Button>
-              </div>
-              <p className="hero-note">{hero.note}</p>
-            </div>
-            <div className="hero-art">
-              <Image
-                alt=""
-                src="/learning-ribbon.webp"
-                fill
-                priority
-                sizes="(max-width: 760px) 100vw, 50vw"
-                className="hero-sculpture"
-              />
-              <Link className="hero-lesson" href={firstLessonUrl}>
-                <span className="hero-lesson-title">
-                  <span>01 /</span>
-                  {hero.lesson}
-                </span>
-                <span className="lesson-line" />
-                <span className="play-button">
-                  <Play size={18} fill="currentColor" aria-hidden="true" />
-                </span>
-              </Link>
-            </div>
-          </div>
-          <div className="hero-features">
-            {hero.features.map((feature, index) => {
-              const Icon = featureIcons[index];
-              return (
-                <div key={index}>
-                  <span className={`feature-icon feature-icon-${index}`}>
-                    <Icon size={23} aria-hidden="true" />
-                  </span>
-                  <span>{feature}</span>
-                </div>
-              );
-            })}
-          </div>
+    <section
+      className="landscapes"
+      aria-label={t(
+        "Paesaggi dell’Emilia-Romagna",
+        "Emilia-Romagna landscapes",
+      )}
+    >
+      {scenes.map(([name, alt], i) => (
+        <picture
+          className={slide === i ? "active" : ""}
+          key={name}
+          aria-hidden={i !== slide}
+        >
+          {i === 0 && (
+            <source
+              media="(max-aspect-ratio: 4/5)"
+              srcSet="/studio/vertical.webp"
+            />
+          )}
+          <img
+            alt={alt}
+            src={`/studio/${name}.webp`}
+            fetchPriority={i === 0 ? "high" : "low"}
+          />
+        </picture>
+      ))}
+      <div className="studio-wrap scene-inner">
+        <div className="scene-copy">
+          <h1>
+            {t("L’AI per la tua", "AI for your")}
+            <em>{t("impresa.", "business.")}</em>
+          </h1>
+          <p>
+            {t(
+              "Creo siti web, contenuti e automazioni AI",
+              "I build websites, content and AI automations",
+            )}
+            <br />
+            {t(
+              "per aiutare la tua azienda a crescere.",
+              "to help your business grow.",
+            )}
+          </p>
+          <Link href="#servizi" className="pill light">
+            {t("Esplora i servizi", "Explore services")}
+            <ArrowDown aria-hidden="true" />
+          </Link>
         </div>
-      </section>
-      <section
-        className="paths-section section-space"
-        id="paths"
-        aria-label={content.nav.paths}
-      >
-        <div className="container">
-          <LearningPaths />
-          <div className="method-rail" id="method">
-            {content.method.items.map((item, index) => (
-              <div key={index}>
-                <span className="method-number">{index + 1}</span>
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </div>
-              </div>
+        <div className="scene-controls">
+          <div className="scene-count" aria-live="polite">
+            <span className="sr-only">{scenes[slide][1]}</span>0{slide + 1}
+            <span className="scene-line">
+              <span style={{ width: `${((slide + 1) * 100) / 3}%` }} />
+            </span>
+            03
+          </div>
+          <span className="scene-caption">
+            {t("Paesaggi generati con AI", "AI-generated landscapes")}
+          </span>
+          <div className="scene-arrows">
+            {[ArrowLeft, ArrowRight].map((Icon, i) => (
+              <button
+                type="button"
+                key={i}
+                aria-label={
+                  i
+                    ? t("Paesaggio successivo", "Next landscape")
+                    : t("Paesaggio precedente", "Previous landscape")
+                }
+                onClick={() => show((n) => (n + (i ? 1 : 2)) % 3)}
+              >
+                <Icon aria-hidden="true" />
+              </button>
             ))}
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function HomePage() {
+  const {
+    language,
+    content: { nav },
+  } = useLanguage();
+  const t = useCopy();
+  return (
+    <>
+      <Landscapes />
+      <section className="studio-wrap service-index" id="servizi">
+        <h2 className="serif">{nav.services}.</h2>
+        {services.map((service, index) => (
+          <Link
+            className="service-row"
+            key={service.slug}
+            href={serviceUrl(service.slug)}
+          >
+            <span className="ordinal">0{index + 1}</span>
+            <span className="service-photo">
+              <Image
+                src={`/studio/${service.slug}.webp`}
+                width={764}
+                height={337}
+                unoptimized
+                alt=""
+              />
+            </span>
+            <h3>{service.name}</h3>
+            <p>{service[language].summary}</p>
+            <ArrowUpRight aria-hidden="true" strokeWidth={1.4} />
+          </Link>
+        ))}
+        <Link href="/learn#formazione" className="line-link">
+          {t("Consulenza e formazione", "Consulting and training")}
+          <ArrowUpRight aria-hidden="true" />
+        </Link>
       </section>
-      <section
-        className="playground-section section-space"
-        aria-labelledby="playground-title"
-      >
-        <div className="container playground-layout">
-          <div className="playground-copy">
-            <h2 className="line-breaks" id="playground-title">
-              {content.playground.title}
-            </h2>
-            <p className="section-body">{content.playground.body}</p>
-            <Button href="/playground" variant="text">
-              {content.playground.open}
-            </Button>
-          </div>
-          <ModelComparison />
+      <section className="studio-wrap projects" id="progetti">
+        <div className="project-heading">
+          <h2>{nav.projects}.</h2>
+          <p>{t("Concept dimostrativi", "Demo concepts")}</p>
+        </div>
+        <div className="project-pair">
+          <Link href={toolUrl("fotografia")}>
+            <div className="project-image">
+              <Image
+                src="/studio/limone.webp"
+                width={1440}
+                height={960}
+                alt=""
+                unoptimized
+              />
+            </div>
+            <h3>
+              Limone — {t("Campagna di prodotto", "Product campaign")}
+              <ArrowUpRight aria-hidden="true" />
+            </h3>
+          </Link>
+          <Link href={toolUrl("assistente")}>
+            <div className="project-image">
+              <Image
+                src="/studio/casa.webp"
+                width={1440}
+                height={960}
+                alt=""
+                unoptimized
+              />
+              <span className="serif" aria-hidden="true">
+                Casa sui colli
+              </span>
+            </div>
+            <h3>
+              Casa sui colli — {t("Assistente virtuale", "Virtual assistant")}
+              <ArrowUpRight aria-hidden="true" />
+            </h3>
+          </Link>
         </div>
       </section>
-      <Membership />
+      <section className="lab-band">
+        <div className="studio-wrap split">
+          <div>
+            <h2>{nav.lab}.</h2>
+            <p className="serif">
+              {t("Sei strumenti da provare.", "Six tools to try.")}
+            </p>
+            <Link href="/laboratorio" className="pill">
+              {t("Entra nel laboratorio", "Explore the lab")}
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+          </div>
+          <ToolLinks preview />
+        </div>
+      </section>
+      <section className="academy-band">
+        <div className="studio-wrap">
+          <h2>Academy.</h2>
+          <p>
+            {t(
+              "Lezioni gratuite, workshop e consulenza per il tuo team.",
+              "Free lessons, workshops and advice for your team.",
+            )}
+          </p>
+          <Link href="/learn" className="pill">
+            {t("Scopri l’Academy", "Explore the Academy")}
+            <ArrowUpRight aria-hidden="true" />
+          </Link>
+        </div>
+        <Image
+          src="/studio/ribbon.webp"
+          loading="eager"
+          alt=""
+          width={1000}
+          height={667}
+          unoptimized
+        />
+      </section>
     </>
   );
 }

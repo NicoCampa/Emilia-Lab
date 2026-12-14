@@ -58,3 +58,9 @@ export function useLanguage() {
     throw new Error("useLanguage must be used within LanguageProvider");
   return value;
 }
+
+export function useCopy() {
+  const { language } = useLanguage();
+  return (italian: string, english: string) =>
+    language === "it" ? italian : english;
+}

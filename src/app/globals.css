@@ -18,7 +18,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 104px;
+  scroll-padding-top: 0;
 }
 body {
   margin: 0;
@@ -216,253 +216,6 @@ svg {
 .skip-link:focus {
   top: 12px;
 }
-.site-header {
-  height: 84px;
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid #e9eeea;
-  backdrop-filter: blur(16px);
-}
-.header-inner {
-  display: flex;
-  height: 100%;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-}
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  white-space: nowrap;
-  font-size: 27px;
-  font-weight: 800;
-  letter-spacing: -0.065em;
-  line-height: 1;
-}
-.brand > svg {
-  width: 37px;
-  height: 37px;
-  color: var(--emerald);
-}
-.desktop-nav {
-  display: flex;
-  align-items: center;
-  gap: clamp(20px, 2.6vw, 40px);
-  margin-left: auto;
-  margin-right: auto;
-}
-.desktop-nav a {
-  font-size: 13px;
-  font-weight: 550;
-  transition: color 0.15s;
-}
-.desktop-nav a:hover,
-.desktop-nav a[aria-current] {
-  color: var(--emerald);
-}
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-.language-switch {
-  display: flex;
-  gap: 2px;
-}
-.language-switch button {
-  min-height: 40px;
-  min-width: 32px;
-  padding: 5px;
-  background: transparent;
-  border: 0;
-  font-size: 12px;
-  font-weight: 700;
-  color: #68796f;
-  border-radius: 4px;
-}
-.language-switch button[aria-pressed="true"] {
-  color: var(--forest);
-}
-.header-cta {
-  min-height: 44px;
-  padding: 10px 22px;
-  font-size: 13px;
-}
-.menu-toggle {
-  display: none;
-  width: 42px;
-  height: 42px;
-  justify-content: center;
-  align-items: center;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-.mobile-nav {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  padding: 14px 24px 24px;
-  display: grid;
-  background: white;
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 18px 24px #122d240a;
-}
-.mobile-nav > a:not(.button) {
-  padding: 13px 4px;
-}
-.mobile-nav .button {
-  margin-top: 10px;
-}
-.hero-section {
-  padding-top: 42px;
-}
-.hero-layout {
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: 45px;
-  align-items: center;
-}
-.hero-copy {
-  padding-block: 40px;
-}
-.hero-copy h1 {
-  font-weight: 800;
-  font-size: clamp(56px, 5.8vw, 84px);
-  line-height: 1.03;
-  letter-spacing: -0.065em;
-  white-space: nowrap;
-}
-.hero-copy h1 > span {
-  display: block;
-  color: var(--emerald);
-}
-.hero-copy > p:not(.hero-note) {
-  max-width: 530px;
-  font-size: clamp(17px, 1.65vw, 22px);
-  line-height: 1.6;
-  margin-top: 26px;
-  letter-spacing: -0.025em;
-}
-.hero-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 22px;
-  margin-top: 30px;
-}
-.hero-actions .button {
-  font-size: 14px;
-}
-.hero-note {
-  margin-top: 14px;
-  color: var(--muted);
-  font-size: 12px;
-}
-.hero-art {
-  position: relative;
-  isolation: isolate;
-  aspect-ratio: 1.08;
-  background: #eaf3eb;
-  overflow: hidden;
-  border-radius: 16px;
-}
-.hero-sculpture {
-  object-fit: cover;
-}
-.hero-lesson {
-  display: flex;
-  align-items: center;
-  position: absolute;
-  bottom: 18px;
-  left: 18px;
-  right: 18px;
-  gap: 15px;
-  padding: 12px 16px;
-  border-radius: 11px;
-  background: #ffffffed;
-  font-size: 13px;
-  font-weight: 650;
-  transition: background 0.2s;
-}
-.hero-lesson:hover {
-  background: white;
-}
-.hero-lesson-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-}
-.hero-lesson-title > span {
-  color: var(--emerald);
-}
-.lesson-line {
-  height: 2px;
-  background: #e5eee8;
-  flex: 1;
-}
-.lesson-line::before {
-  content: "";
-  display: block;
-  width: 22%;
-  background: #9cc4b2;
-  height: 100%;
-}
-.play-button {
-  width: 42px;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--emerald);
-  color: white;
-}
-.hero-features {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: 38px;
-  border-top: 1px solid var(--border);
-  padding: 25px 0 35px;
-}
-.hero-features > div {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  position: relative;
-  font-size: 14px;
-  font-weight: 600;
-}
-.hero-features > div + div::before {
-  content: "";
-  width: 1px;
-  height: 32px;
-  background: var(--border);
-  position: absolute;
-  left: 0;
-}
-.feature-icon {
-  width: 49px;
-  height: 49px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--emerald);
-  background: var(--mint);
-}
-.feature-icon-1 {
-  background: #e1f3e9;
-}
-.feature-icon-2 {
-  background: var(--lime);
-}
 .paths-section {
   background: var(--mint);
 }
@@ -581,58 +334,6 @@ svg {
   line-height: 1.6;
   color: var(--muted);
   margin-bottom: 12px;
-}
-.method-rail {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 50px;
-  padding-top: 32px;
-  border-top: 1px solid #d0e1d5;
-  margin-top: 40px;
-  scroll-margin-top: 120px;
-}
-.method-rail > div {
-  display: flex;
-  align-items: flex-start;
-  gap: 18px;
-}
-.method-number {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--lime);
-  flex-shrink: 0;
-  font-size: 14px;
-  font-weight: 700;
-}
-.method-rail h3 {
-  font-size: 17px;
-  letter-spacing: -0.025em;
-  margin-top: 2px;
-}
-.method-rail p {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 8px;
-  max-width: 240px;
-}
-.playground-layout {
-  display: grid;
-  grid-template-columns: 0.78fr 1.22fr;
-  gap: 55px;
-  align-items: center;
-}
-.playground-copy h2 {
-  font-size: clamp(32px, 3.25vw, 47px);
-}
-.playground-copy .section-body {
-  margin-top: 23px;
-}
-.playground-copy > .button {
-  margin-top: 24px;
 }
 .comparison-wrap {
   min-width: 0;
@@ -782,192 +483,6 @@ svg {
   color: #697b70;
   margin-top: 17px;
   line-height: 1.6;
-}
-.membership-section {
-  position: relative;
-  overflow: hidden;
-  background: var(--mint);
-}
-.membership-layout {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  align-items: center;
-  gap: 95px;
-  position: relative;
-}
-.membership-copy .section-body {
-  margin-top: 25px;
-  font-size: 21px;
-  max-width: 500px;
-}
-.membership-note {
-  font-size: 14px;
-  color: #586f61;
-  margin-top: 25px;
-  max-width: 460px;
-}
-.membership-asterisk {
-  position: absolute;
-  width: 250px;
-  height: 250px;
-  bottom: -80px;
-  left: -90px;
-  color: #c5e5b5;
-  stroke-width: 2.7;
-  opacity: 0.55;
-}
-.membership-card {
-  background: var(--forest);
-  border-radius: 13px;
-  padding: 33px;
-  color: white;
-}
-.membership-name {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-  font-size: 13px;
-}
-.membership-name strong {
-  font-size: 17px;
-  font-weight: 750;
-  letter-spacing: -0.02em;
-}
-.membership-name > span {
-  color: #d0e0d4;
-}
-.price {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 12px;
-  font-size: 61px;
-  font-weight: 750;
-  letter-spacing: -0.06em;
-  line-height: 1.25;
-  margin-top: 10px;
-}
-.price > span {
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-}
-.price-note {
-  font-size: 12px;
-  color: #d0ded5;
-  margin-top: 5px;
-}
-.membership-card ul {
-  list-style: none;
-  padding: 0;
-  margin: 25px 0 29px;
-  display: grid;
-  gap: 15px;
-}
-.membership-card li {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  font-size: 13px;
-}
-.membership-card li > span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  color: var(--forest);
-  background: var(--lime);
-  flex-shrink: 0;
-}
-.membership-card .button {
-  width: 100%;
-  justify-content: space-between;
-  font-size: 13px;
-}
-.no-payment {
-  color: #c9d9ce;
-  font-size: 10px;
-  margin-top: 12px;
-}
-.faq-container {
-  max-width: 1100px;
-}
-.faq-section h2 {
-  font-size: 35px;
-}
-.faq-list {
-  display: grid;
-  gap: 10px;
-  margin-top: 28px;
-}
-.faq-list details {
-  border: 1px solid #cad9cf;
-  border-radius: 9px;
-}
-.faq-list summary {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 17px 22px;
-  font-size: 14px;
-  font-weight: 550;
-  cursor: pointer;
-}
-.faq-list summary::-webkit-details-marker {
-  display: none;
-}
-.faq-list summary > svg {
-  transition: transform 0.2s;
-}
-.faq-list details[open] summary > svg {
-  transform: rotate(180deg);
-}
-.faq-list details > p {
-  margin: 0 22px 20px;
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--muted);
-  max-width: 880px;
-}
-.site-footer {
-  border-top: 1px solid var(--border);
-  padding-block: 30px;
-}
-.footer-inner {
-  display: flex;
-  align-items: center;
-  gap: 38px;
-  justify-content: space-between;
-  flex-wrap: wrap;
-}
-.site-footer .brand {
-  font-size: 23px;
-}
-.site-footer .brand > svg {
-  width: 30px;
-  height: 30px;
-}
-.site-footer nav {
-  display: flex;
-  gap: 23px;
-  flex-wrap: wrap;
-}
-.site-footer nav a {
-  font-size: 11px;
-}
-.site-footer nav a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.site-footer p {
-  font-size: 10px;
-  color: var(--muted);
-  margin-left: auto;
 }
 .page-intro {
   padding: 75px 0 62px;
@@ -1546,62 +1061,13 @@ svg {
 .not-found .button {
   margin-top: 30px;
 }
-@media (min-width: 1600px) {
-  .hero-copy h1 {
-    font-size: 88px;
-  }
-}
 @media (max-width: 1150px) {
   .container {
     width: calc(100% - 64px);
   }
-  .desktop-nav {
-    gap: 18px;
-  }
-  .header-actions {
-    gap: 12px;
-  }
-  .brand {
-    font-size: 24px;
-  }
-  .brand > svg {
-    width: 32px;
-    height: 32px;
-  }
-  .hero-layout {
-    gap: 30px;
-  }
-  .hero-copy h1 {
-    font-size: 6.1vw;
-  }
-  .hero-copy > p:not(.hero-note) {
-    font-size: 18px;
-  }
-  .hero-actions {
-    gap: 12px;
-  }
-  .hero-actions .button {
-    font-size: 12px;
-    padding-inline: 15px;
-  }
-  .hero-lesson {
-    padding: 10px 13px;
-    font-size: 11px;
-    gap: 8px;
-  }
   .play-button {
     width: 34px;
     height: 34px;
-  }
-  .membership-layout {
-    gap: 50px;
-  }
-  .membership-card {
-    padding: 27px;
-  }
-  .playground-layout {
-    gap: 35px;
-    grid-template-columns: 0.75fr 1.25fr;
   }
   .comparison {
     padding: 19px;
@@ -1613,48 +1079,13 @@ svg {
     gap: 40px;
     grid-template-columns: 210px minmax(0, 1fr);
   }
-  .footer-inner {
-    gap: 25px;
-  }
 }
 @media (max-width: 980px) {
-  .desktop-nav {
-    display: none;
-  }
-  .menu-toggle {
-    display: inline-flex;
-  }
-  .header-actions {
-    margin-left: auto;
-    gap: 16px;
-  }
-  .hero-copy h1 {
-    font-size: 6.4vw;
-  }
-  .hero-actions {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 1px;
-    margin-top: 22px;
-  }
-  .hero-copy > p:not(.hero-note) {
-    font-size: 16px;
-    margin-top: 20px;
-  }
-  .hero-note {
-    margin-top: 7px;
-  }
-  .hero-lesson-title {
-    white-space: normal;
-  }
   .lesson-line {
     display: none;
   }
   .play-button {
     margin-left: auto;
-  }
-  .hero-art {
-    aspect-ratio: 0.85;
   }
   .section-heading > p {
     max-width: 330px;
@@ -1681,32 +1112,6 @@ svg {
     padding-inline: 12px;
     gap: 7px;
   }
-  .method-rail {
-    gap: 24px;
-  }
-  .method-rail > div {
-    gap: 11px;
-  }
-  .method-rail h3 {
-    font-size: 15px;
-  }
-  .playground-layout {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-  .playground-copy {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 40px;
-    align-items: start;
-  }
-  .playground-copy .section-body {
-    margin-top: 0;
-  }
-  .playground-copy > .button {
-    margin-top: 10px;
-    grid-column: 2;
-  }
   .response > p {
     min-height: 145px;
     font-size: 13px;
@@ -1716,27 +1121,6 @@ svg {
   .response h3,
   .comparison-vote > p {
     font-size: 13px;
-  }
-  .membership-layout {
-    gap: 30px;
-    grid-template-columns: 1fr 1fr;
-  }
-  .membership-copy .section-body {
-    font-size: 18px;
-  }
-  .price {
-    font-size: 50px;
-  }
-  .membership-card {
-    padding: 24px;
-  }
-  .membership-card li {
-    font-size: 12px;
-  }
-  .membership-card .button {
-    font-size: 11px;
-    gap: 12px;
-    padding-inline: 15px;
   }
   .course-layout {
     grid-template-columns: 1fr;
@@ -1761,12 +1145,6 @@ svg {
     margin-inline: auto;
     width: 100%;
   }
-  .footer-inner {
-    gap: 22px;
-  }
-  .site-footer p {
-    margin-left: 0;
-  }
 }
 @media (max-width: 760px) {
   .container {
@@ -1774,108 +1152,6 @@ svg {
   }
   .section-space {
     padding-block: 58px;
-  }
-  .site-header {
-    height: 72px;
-  }
-  .header-inner {
-    gap: 10px;
-  }
-  .brand {
-    font-size: 24px;
-    gap: 4px;
-  }
-  .brand > svg {
-    width: 31px;
-    height: 31px;
-  }
-  .header-actions {
-    gap: 9px;
-  }
-  .language-switch button {
-    min-width: 28px;
-    font-size: 11px;
-  }
-  .header-cta {
-    display: none;
-  }
-  .hero-section {
-    padding-top: 24px;
-  }
-  .hero-layout {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-  .hero-copy {
-    padding: 15px 0 0;
-  }
-  .hero-copy h1 {
-    font-size: clamp(42px, 10.5vw, 72px);
-    line-height: 1.05;
-  }
-  .hero-copy > p:not(.hero-note) {
-    margin-top: 20px;
-    font-size: 17px;
-    max-width: 540px;
-  }
-  .hero-actions {
-    flex-direction: row;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-top: 25px;
-  }
-  .hero-actions .button {
-    font-size: 12px;
-    padding-inline: 16px;
-    min-height: 48px;
-  }
-  .hero-actions .button-text {
-    min-height: 35px;
-    padding-inline: 0;
-  }
-  .hero-note {
-    margin-top: 10px;
-    font-size: 11px;
-  }
-  .hero-art {
-    aspect-ratio: 1.15;
-    max-width: 580px;
-    width: 100%;
-    margin-inline: auto;
-  }
-  .hero-lesson {
-    bottom: 14px;
-    left: 14px;
-    right: 14px;
-    padding: 11px 14px;
-    font-size: 12px;
-  }
-  .hero-lesson-title {
-    white-space: nowrap;
-  }
-  .hero-features {
-    margin-top: 25px;
-    padding: 20px 0 25px;
-    gap: 10px;
-  }
-  .hero-features > div {
-    gap: 8px;
-    flex-direction: column;
-    text-align: center;
-    font-size: 10px;
-  }
-  .hero-features > div + div::before {
-    height: 30px;
-    top: 15px;
-  }
-  .feature-icon {
-    width: 37px;
-    height: 37px;
-  }
-  .feature-icon svg {
-    width: 19px;
-    height: 19px;
   }
   .section-heading {
     align-items: flex-start;
@@ -1916,35 +1192,6 @@ svg {
   .path-bottom .button {
     font-size: 13px;
     min-height: 48px;
-  }
-  .method-rail {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding-top: 28px;
-    margin-top: 30px;
-  }
-  .method-rail > div {
-    gap: 16px;
-  }
-  .method-rail h3 {
-    font-size: 18px;
-  }
-  .method-rail p {
-    max-width: 100%;
-    margin-top: 5px;
-  }
-  .playground-copy {
-    display: block;
-  }
-  .playground-copy h2 {
-    font-size: 34px;
-  }
-  .playground-copy .section-body {
-    margin-top: 20px;
-    font-size: 16px;
-  }
-  .playground-copy > .button {
-    margin-top: 15px;
   }
   .comparison {
     padding: 16px;
@@ -1992,62 +1239,6 @@ svg {
   }
   .comparison-feedback {
     font-size: 11px;
-  }
-  .membership-layout {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  .membership-copy h2 {
-    font-size: 35px;
-  }
-  .membership-copy .section-body {
-    font-size: 17px;
-    margin-top: 20px;
-  }
-  .membership-note {
-    font-size: 13px;
-    margin-top: 18px;
-  }
-  .membership-card {
-    padding: 28px;
-  }
-  .membership-name {
-    font-size: 12px;
-  }
-  .price {
-    font-size: 59px;
-  }
-  .membership-card li {
-    font-size: 13px;
-  }
-  .membership-card .button {
-    font-size: 12px;
-  }
-  .faq-section h2 {
-    font-size: 29px;
-  }
-  .faq-list summary {
-    font-size: 13px;
-    padding: 17px;
-    gap: 12px;
-  }
-  .faq-list details > p {
-    font-size: 13px;
-    margin-inline: 17px;
-  }
-  .footer-inner {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 25px;
-  }
-  .site-footer nav {
-    gap: 21px;
-  }
-  .site-footer nav a {
-    font-size: 12px;
-  }
-  .site-footer p {
-    font-size: 10px;
   }
   .page-intro {
     padding: 48px 0;
@@ -2219,30 +1410,6 @@ svg {
   .container {
     width: calc(100% - 32px);
   }
-  .brand {
-    font-size: 22px;
-  }
-  .header-actions {
-    gap: 5px;
-  }
-  .hero-copy h1 {
-    font-size: 40px;
-  }
-  .hero-actions {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1px;
-  }
-  .hero-lesson-title {
-    white-space: normal;
-    font-size: 10px;
-  }
-  .price {
-    font-size: 51px;
-  }
-  .membership-card {
-    padding: 23px;
-  }
   .comparison-vote {
     flex-wrap: wrap;
   }
@@ -2253,57 +1420,6 @@ svg {
 @media (min-width: 1151px) {
   .container {
     width: min(100% - 96px, 1440px);
-  }
-  .site-header {
-    height: 90px;
-  }
-  .brand {
-    font-size: 31px;
-  }
-  .brand > svg {
-    width: 42px;
-    height: 42px;
-  }
-  .desktop-nav a {
-    font-size: 15px;
-  }
-  .header-cta {
-    min-height: 50px;
-    font-size: 14px;
-    padding-inline: 26px;
-  }
-  .hero-copy h1 {
-    font-size: clamp(84px, 7.25vw, 112px);
-  }
-  .hero-copy > p:not(.hero-note) {
-    max-width: 600px;
-    font-size: clamp(21px, 1.9vw, 26px);
-    line-height: 1.45;
-  }
-  .hero-actions {
-    gap: 30px;
-  }
-  .hero-actions .button {
-    min-height: 60px;
-    padding: 16px 22px;
-    font-size: 17px;
-  }
-  .hero-actions .button-text {
-    padding-inline: 0;
-  }
-  .hero-note {
-    font-size: 13px;
-  }
-  .hero-lesson {
-    font-size: 15px;
-    padding: 14px 18px;
-  }
-  .hero-features > div {
-    font-size: 16px;
-  }
-  .feature-icon {
-    width: 56px;
-    height: 56px;
   }
   .section-heading h2 {
     font-size: clamp(50px, 4.5vw, 64px);
@@ -2324,16 +1440,6 @@ svg {
   }
   .path-status {
     font-size: 14px;
-  }
-  .method-rail h3 {
-    font-size: 19px;
-  }
-  .method-rail p {
-    font-size: 15px;
-    max-width: 300px;
-  }
-  .playground-copy h2 {
-    font-size: clamp(42px, 3.6vw, 54px);
   }
   .section-body {
     font-size: 20px;
@@ -2358,49 +1464,6 @@ svg {
   }
   .comparison-disclosure {
     font-size: 11px;
-  }
-  .membership-copy h2 {
-    font-size: clamp(50px, 4.5vw, 64px);
-  }
-  .membership-copy .section-body {
-    font-size: 24px;
-  }
-  .membership-note {
-    font-size: 16px;
-  }
-  .membership-card {
-    padding: 38px;
-  }
-  .price {
-    font-size: 72px;
-  }
-  .membership-card li,
-  .membership-card .button {
-    font-size: 15px;
-  }
-  .membership-name {
-    font-size: 15px;
-  }
-  .membership-name strong {
-    font-size: 20px;
-  }
-  .price-note {
-    font-size: 14px;
-  }
-  .no-payment {
-    font-size: 12px;
-  }
-  .faq-container {
-    max-width: 1280px;
-  }
-  .faq-section h2 {
-    font-size: 42px;
-  }
-  .faq-list summary {
-    font-size: 16px;
-  }
-  .faq-list details > p {
-    font-size: 15px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

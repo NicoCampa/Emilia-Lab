@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { firstLessonUrl } from "@/content/site";
 import { useLanguage } from "./LanguageProvider";
 import { BrandMark } from "./BrandMark";
 
@@ -15,10 +14,10 @@ export function Navbar() {
   const menuButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   const links = [
-    { href: "/learn", label: content.nav.paths },
-    { href: "/playground", label: content.nav.playground },
-    { href: "/#method", label: content.nav.method },
-    { href: "/#membership", label: content.nav.membership },
+    { href: "/#servizi", label: content.nav.services },
+    { href: "/#progetti", label: content.nav.projects },
+    { href: "/laboratorio", label: content.nav.lab },
+    { href: "/learn", label: "Academy" },
   ];
 
   useEffect(() => {
@@ -49,8 +48,11 @@ export function Navbar() {
       <a className="skip-link" href="#main-content">
         {content.footer.skip}
       </a>
-      <header className="site-header" ref={header}>
-        <div className="container header-inner">
+      <header
+        className={`site-header ${pathname === "/" ? "over-photo" : ""} ${open ? "nav-open" : ""}`}
+        ref={header}
+      >
+        <div className="studio-wrap header-inner">
           <Link
             href="/"
             aria-label="Emilia Lab — Home"
@@ -94,10 +96,12 @@ export function Navbar() {
               ))}
             </div>
             <Link
-              className="button button-primary header-cta"
-              href={firstLessonUrl}
+              className="pill header-cta"
+              onClick={() => setOpen(false)}
+              href="/contatti"
             >
-              {content.nav.start}
+              {content.nav.contact}
+              <ArrowUpRight aria-hidden="true" />
             </Link>
             <button
               className="menu-toggle"
@@ -130,11 +134,12 @@ export function Navbar() {
               </Link>
             ))}
             <Link
-              className="button button-primary"
-              href={firstLessonUrl}
+              className="pill"
+              href="/contatti"
               onClick={() => setOpen(false)}
             >
-              {content.nav.start}
+              {content.nav.contact}
+              <ArrowUpRight aria-hidden="true" />
             </Link>
           </nav>
         ) : null}

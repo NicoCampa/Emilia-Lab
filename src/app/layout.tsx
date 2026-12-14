@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Manrope, Instrument_Serif } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { Navbar } from "@/components/Navbar";
 import { siteContent } from "@/content/site";
 import "./globals.css";
+import "./studio.css";
+
+const serif = Instrument_Serif({
+  weight: "400",
+  style: "italic",
+  subsets: ["latin"],
+  variable: "--font-serif",
+  display: "swap",
+});
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -28,7 +37,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="it" className={manrope.variable} data-scroll-behavior="smooth">
+    <html
+      lang="it"
+      className={`${manrope.variable} ${serif.variable}`}
+      data-scroll-behavior="smooth"
+    >
       <body>
         <LanguageProvider>
           <Navbar />

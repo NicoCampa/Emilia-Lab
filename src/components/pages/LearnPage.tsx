@@ -10,13 +10,17 @@ import {
 } from "lucide-react";
 import { lessons } from "@/content/lessons";
 import { useLearningProgress } from "@/hooks/useLearningProgress";
-import { useLanguage } from "../LanguageProvider";
+import { training } from "@/content/studio";
+import { earlyAccessUrl } from "@/content/site";
+import { Offers } from "../studio/StudioLinks";
+import { useCopy, useLanguage } from "../LanguageProvider";
 import { LearningPaths } from "../LearningPaths";
 import { Button } from "../Button";
 
 export function LearnPage() {
   const { content, language } = useLanguage();
   const copy = content.learn;
+  const t = useCopy();
   const { completed, reset } = useLearningProgress();
   return (
     <>
@@ -24,6 +28,15 @@ export function LearnPage() {
         <div className="container">
           <h1 className="line-breaks">{copy.title}</h1>
           <p>{copy.body}</p>
+          <div className="actions">
+            <Link className="line-link" href="#formazione">
+              {t("Consulenza e formazione", "Consulting and training")}
+              <ArrowRight size={20} aria-hidden="true" />
+            </Link>
+            <Link href="/playground" className="line-link">
+              Playground <ArrowRight size={20} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
       <section className="learning-section">
@@ -112,10 +125,31 @@ export function LearnPage() {
           </div>
         </section>
       ) : null}
+      <section className="studio-wrap split service-block" id="formazione">
+        <div>
+          <h2>{t("Consulenza e formazione", "Consulting and training")}</h2>
+          <p className="intro-text">
+            {t(
+              "Porta in aula un caso di lavoro. Insieme scegliamo il modello, lo proviamo con esempi e scriviamo una procedura che il team possa riutilizzare.",
+              "Bring a real task to a workshop. Together we’ll choose a model, test it on examples and document the process for your team.",
+            )}
+          </p>
+        </div>
+        <Offers items={training[language]} slug="academy" />
+      </section>
       <section className="paths-section section-space">
         <div className="container">
           <div className="section-heading">
-            <h2>{copy.upcoming}</h2>
+            <h2>{t("Capire e usare l’AI", "Understanding and using AI")}</h2>
+            <p>
+              {t(
+                "Corso in preparazione. Prezzo previsto di 99 € in un’unica soluzione per 12 mesi di accesso, senza rinnovo automatico.",
+                "Course in development. Planned price of €99 for 12 months of access, paid once with no automatic renewal.",
+              )}{" "}
+              <a className="inline-link" href={earlyAccessUrl(language)}>
+                {copy.notify}
+              </a>
+            </p>
           </div>
           <LearningPaths includeIntro={false} upcomingOnly />
         </div>

@@ -6,40 +6,29 @@ export const firstLessonUrl = "/learn/il-potere-del-contesto";
 export function earlyAccessUrl(language: Language) {
   const subject =
     language === "it"
-      ? "Emilia Plus — accesso anticipato"
-      : "Emilia Plus — early access";
+      ? "Emilia Lab Academy — accesso anticipato"
+      : "Emilia Lab Academy — early access";
   const body =
     language === "it"
-      ? "Ciao Emilia Lab,\nvorrei sapere quando sarà disponibile Emilia Plus.\n\nIl mio obiettivo con l’AI è: "
-      : "Hi Emilia Lab,\nI’d like to know when Emilia Plus becomes available.\n\nMy goal with AI is: ";
+      ? "Ciao Emilia Lab,\nvorrei sapere quando sarà disponibile Emilia Lab Academy.\n\nIl mio obiettivo con l’AI è: "
+      : "Hi Emilia Lab,\nI’d like to know when Emilia Lab Academy becomes available.\n\nMy goal with AI is: ";
   return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export const siteContent = {
   it: {
     meta: {
-      title: "Emilia Lab — L’AI si impara. Facendola.",
+      title: "Emilia Lab — Siti web, contenuti e automazioni AI per le imprese",
       description:
-        "Impara a capire, usare e costruire con l’intelligenza artificiale. Lezioni brevi in italiano, esperimenti guidati e un primo percorso gratuito.",
+        "Studio AI indipendente per le imprese italiane. Siti web, SEO e GEO, campagne creative, chatbot, automazioni, modelli decisionali e formazione.",
     },
     nav: {
-      paths: "Percorsi",
-      playground: "Playground",
-      method: "Come funziona",
-      membership: "Membership",
-      start: "Inizia gratis",
+      services: "Servizi",
+      projects: "Progetti",
+      lab: "Laboratorio",
+      contact: "Contattami",
       open: "Apri menu",
       close: "Chiudi menu",
-    },
-    hero: {
-      title: "L’AI si impara.",
-      accent: "Facendola.",
-      body: "Capisci i modelli, sperimenta e costruisci competenze. Il tuo percorso nell’intelligenza artificiale, in italiano.",
-      start: "Inizia la lezione gratuita",
-      explore: "Esplora i percorsi",
-      note: "Nessuna carta. Solo curiosità.",
-      lesson: "Il potere del contesto",
-      features: ["Lezioni brevi", "Esperimenti pratici", "Tutto in italiano"],
     },
     paths: {
       title: "Dalla curiosità\nalla competenza.",
@@ -81,22 +70,6 @@ export const siteContent = {
         },
       ],
     },
-    method: {
-      items: [
-        {
-          title: "Capisci",
-          body: "Parti dalle basi e costruisci un quadro chiaro.",
-        },
-        {
-          title: "Sperimenta",
-          body: "Prova con esempi concreti e mettiti in gioco.",
-        },
-        {
-          title: "Metti in pratica",
-          body: "Applica ciò che hai imparato nei tuoi progetti.",
-        },
-      ],
-    },
     playground: {
       title: "Stessa domanda.\nNuove prospettive.",
       body: "Confronta due risposte, osserva le differenze e impara cosa cambia quando aggiungi contesto.",
@@ -118,45 +91,8 @@ export const siteContent = {
       takeaway: "Da osservare",
       reset: "Ricomincia il confronto",
     },
-    membership: {
-      title: "Una buona abitudine.\nNuove possibilità.",
-      body: "Il primo passo è gratuito. La membership ti accompagnerà nei successivi.",
-      note: "Stiamo costruendo Emilia Lab. Inizia oggi dalle lezioni gratuite.",
-      name: "Emilia Plus",
-      soon: "In arrivo",
-      month: "/ mese",
-      price: "Prezzo previsto al lancio.",
-      features: [
-        "Percorsi completi e nuovi progetti",
-        "Crediti per sperimentare con i modelli",
-        "Workshop di gruppo",
-        "Progressi e progetti in un unico posto",
-      ],
-      cta: "Richiedi accesso anticipato",
-      noPayment: "Nessun pagamento oggi. Si apre la tua app email.",
-    },
-    faq: {
-      title: "Le domande, prima di iniziare.",
-      items: [
-        {
-          question: "Devo saper programmare?",
-          answer:
-            "No. Il percorso introduttivo parte da zero. Impari a scrivere richieste, confrontare risposte e riconoscere i limiti dei modelli. Il percorso per costruire con le API arriverà in seguito.",
-        },
-        {
-          question: "Posso iniziare gratuitamente?",
-          answer:
-            "Sì. Le tre lezioni introduttive e gli esperimenti guidati sono gratuiti, senza account e senza carta. I progressi si salvano solo in questo browser.",
-        },
-        {
-          question: "Le risposte del playground sono generate dal vivo?",
-          answer:
-            "Per ora no: sono esempi didattici preparati per mostrare le differenze tra le richieste e le risposte. L’accesso ai modelli dal vivo è previsto nella futura membership, con un limite di utilizzo chiaro.",
-        },
-      ],
-    },
     learn: {
-      title: "Il tuo prossimo\npasso nell’AI.",
+      title: "Academy.",
       body: "Inizia con tre lezioni gratuite. Ogni concetto diventa un esperimento, ogni esperimento una competenza in più.",
       intro: "Il tuo primo percorso",
       course: "Capire l’AI",
@@ -218,19 +154,23 @@ export const siteContent = {
     privacy: {
       title: "I tuoi dati,\ncon semplicità.",
       intro:
-        "Questa prima versione di Emilia Lab funziona senza account. Ecco cosa succede quando la usi.",
+        "Puoi visitare il sito e provare gli strumenti senza creare un account.",
       sections: [
         {
           title: "Progressi e lingua",
-          body: "Le lezioni completate e la lingua scelta vengono salvate nella memoria locale del tuo browser. Non vengono sincronizzate con un account. Puoi azzerare i progressi dalla pagina Percorsi o eliminare i dati del sito dal browser.",
+          body: "Le lezioni completate e la lingua scelta vengono salvate nella memoria locale del tuo browser. Non vengono sincronizzate con un account. Puoi azzerare i progressi dalla pagina Academy o eliminare i dati del sito dal browser.",
         },
         {
           title: "Esperimenti guidati",
           body: "Il playground mostra esempi didattici già preparati. Le tue scelte restano nella pagina e non vengono inviate a fornitori di modelli AI.",
         },
         {
-          title: "Contatto e accesso anticipato",
-          body: "Il pulsante per l’accesso anticipato apre la tua app email. Nessun messaggio viene inviato automaticamente. Se ci scrivi, riceviamo l’indirizzo e il contenuto che scegli di inviare per rispondere alla tua richiesta.",
+          title: "Laboratorio",
+          body: "Il controllo di visibilità invia al server il dominio pubblico indicato per leggerne la pagina iniziale. Il classificatore usa regole locali. Se disponibile, puoi scegliere di inviare il testo di esempio a TypeSafe AI per una valutazione con Jev. Usa solo esempi inventati, senza dati personali. La chat dimostrativa, il confronto fotografico e il calcolo dei tempi funzionano nel browser.",
+        },
+        {
+          title: "Contatti",
+          body: "Il modulo di contatto prepara una bozza nella tua app email. Nessun messaggio viene inviato automaticamente. Se ci scrivi, riceviamo l’indirizzo e il contenuto che scegli di inviare per rispondere alla tua richiesta.",
         },
         {
           title: "Hosting",
@@ -242,32 +182,17 @@ export const siteContent = {
   },
   en: {
     meta: {
-      title: "Emilia Lab — Learn AI by doing.",
+      title: "Emilia Lab — Websites, content and AI automation for business",
       description:
-        "Understand, use and build with artificial intelligence. Short lessons, guided experiments and a free introductory learning path.",
+        "Independent AI studio for websites, SEO and GEO, creative campaigns, chatbots, automation, decision models and training.",
     },
     nav: {
-      paths: "Learning paths",
-      playground: "Playground",
-      method: "How it works",
-      membership: "Membership",
-      start: "Start for free",
+      services: "Services",
+      projects: "Projects",
+      lab: "Lab",
+      contact: "Contact me",
       open: "Open menu",
       close: "Close menu",
-    },
-    hero: {
-      title: "AI is learned.",
-      accent: "By doing.",
-      body: "Understand models, experiment and build your skills. A hands-on path into artificial intelligence, made in Italy.",
-      start: "Start the free lesson",
-      explore: "Explore learning paths",
-      note: "No card. Just curiosity.",
-      lesson: "The power of context",
-      features: [
-        "Short lessons",
-        "Practical experiments",
-        "Learn at your pace",
-      ],
     },
     paths: {
       title: "From curiosity\nto capability.",
@@ -309,22 +234,6 @@ export const siteContent = {
         },
       ],
     },
-    method: {
-      items: [
-        {
-          title: "Understand",
-          body: "Start with the basics and build a clear picture.",
-        },
-        {
-          title: "Experiment",
-          body: "Explore real examples and try things for yourself.",
-        },
-        {
-          title: "Put it to work",
-          body: "Apply what you have learned to your own projects.",
-        },
-      ],
-    },
     playground: {
       title: "Same question.\nNew perspectives.",
       body: "Compare two answers, notice the differences and learn what changes when you add context.",
@@ -346,45 +255,8 @@ export const siteContent = {
       takeaway: "What to notice",
       reset: "Restart the comparison",
     },
-    membership: {
-      title: "A good habit.\nNew possibilities.",
-      body: "The first step is free. Membership will help you take the next ones.",
-      note: "We’re building Emilia Lab. Start with the free lessons today.",
-      name: "Emilia Plus",
-      soon: "Coming soon",
-      month: "/ month",
-      price: "Planned launch price.",
-      features: [
-        "Complete paths and new projects",
-        "Credits to experiment with models",
-        "Group workshops",
-        "Your progress and projects in one place",
-      ],
-      cta: "Request early access",
-      noPayment: "No payment today. Opens your email app.",
-    },
-    faq: {
-      title: "A few questions before you start.",
-      items: [
-        {
-          question: "Do I need to know how to code?",
-          answer:
-            "No. The introduction starts from scratch. Learn to write requests, compare answers and understand model limitations. A path for building with APIs will follow later.",
-        },
-        {
-          question: "Can I start for free?",
-          answer:
-            "Yes. The three introductory lessons and guided experiments are free, without an account or card. Your progress is saved only in this browser.",
-        },
-        {
-          question: "Are playground answers generated live?",
-          answer:
-            "Not yet. These are educational examples prepared to illustrate differences between prompts and answers. Live model access is planned for the future membership, with a clear usage allowance.",
-        },
-      ],
-    },
     learn: {
-      title: "Your next\nstep into AI.",
+      title: "Academy.",
       body: "Start with three free lessons. Turn each concept into an experiment, and each experiment into a new skill.",
       intro: "Your first learning path",
       course: "Understand AI",
@@ -444,20 +316,23 @@ export const siteContent = {
     },
     privacy: {
       title: "Your data,\nkept simple.",
-      intro:
-        "This first version of Emilia Lab works without an account. Here is what happens when you use it.",
+      intro: "You can explore this site and try the tools without an account.",
       sections: [
         {
           title: "Progress and language",
-          body: "Completed lessons and your language preference are stored in your browser’s local storage. They are not synced to an account. Reset progress on the Learning paths page or clear the site data in your browser.",
+          body: "Completed lessons and your language preference are stored in your browser’s local storage. They are not synced to an account. Reset progress on the Academy page or clear the site data in your browser.",
         },
         {
           title: "Guided experiments",
           body: "The playground displays prepared educational examples. Your choices stay on the page and are not sent to AI model providers.",
         },
         {
-          title: "Contact and early access",
-          body: "The early-access button opens your email app. No message is sent automatically. If you write to us, we receive your address and the content you choose to send so we can answer your request.",
+          title: "Lab",
+          body: "The visibility checker sends the public domain to the server to read its homepage. The classifier uses local rules. When available, you can choose to send sample text to TypeSafe AI for a Jev classification. Only use fictional examples without personal information. The demo chat, photo comparison and time calculator run in your browser.",
+        },
+        {
+          title: "Contact",
+          body: "The contact form prepares a draft in your email app. No message is sent automatically. If you write to us, we receive your address and the content you choose to send so we can answer your request.",
         },
         {
           title: "Hosting",
