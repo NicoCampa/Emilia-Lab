@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "./LanguageProvider";
 import { LanguagePicker } from "./LanguagePicker";
 import { splitPath } from "@/content/locales";
-import { BrandMark } from "./BrandMark";
+import { HeaderWordmark } from "./HeaderWordmark";
 
 export function Navbar() {
   const { content, t } = useLanguage();
@@ -60,7 +60,7 @@ export function Navbar() {
             aria-label={"Emilia Lab — " + t("Home", "Homepage")}
             onClick={() => setOpen(false)}
           >
-            <BrandMark />
+            <HeaderWordmark />
           </Link>
           <nav
             className="desktop-nav"

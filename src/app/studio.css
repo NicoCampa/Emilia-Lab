@@ -114,6 +114,20 @@
   justify-self: start;
   min-height: 44px;
 }
+.header-wordmark {
+  display: block;
+  width: clamp(154px, 15.8vw, 284px);
+  height: auto;
+  color: #141411;
+  /* The wings sit above the letters. Center the lettering optically. */
+  transform: translateY(-8%);
+}
+.over-photo:not(.nav-open) .header-wordmark {
+  color: white;
+}
+.over-photo:not(.nav-open) .header-wordmark-bee {
+  fill: #ffbf24;
+}
 .brand {
   display: inline-flex;
   align-items: center;
@@ -1396,6 +1410,9 @@ html:not(:lang(it), :lang(en)) .service-row h3 {
 @media (max-width: 365px) {
   .header-inner {
     column-gap: 4px;
+  }
+  .header-wordmark {
+    width: 136px;
   }
   .brand {
     font-size: 21px;
