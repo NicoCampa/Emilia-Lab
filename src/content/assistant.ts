@@ -8,6 +8,16 @@ export const assistantTopics = {
 };
 
 export type AssistantTopic = keyof typeof assistantTopics;
+export const assistantMessageLimit = 600;
+
+export const assistantServiceSlugs: Record<AssistantTopic, string> = {
+  web: "web",
+  automation: "automazioni",
+  creative: "creative",
+  decision: "decisioni",
+  training: "academy",
+  pricing: "",
+};
 
 export function isAssistantTopic(value: unknown): value is AssistantTopic {
   return typeof value === "string" && Object.hasOwn(assistantTopics, value);

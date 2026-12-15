@@ -1,9 +1,7 @@
-// Limit public demos per server instance, including requests without proxy headers.
 const windows = new Map<string, { count: number; until: number }>();
-export async function readDemoInput(
-  request: Request,
-  limit: number,
-): Promise<string | null> {
+
+// Limit public demos per server instance, including requests without proxy headers.
+export async function readDemoBody(request: Request): Promise<unknown> {
   if (
     request.headers.get("content-type") !== "application/json" ||
     request.headers.get("sec-fetch-site") === "cross-site"
@@ -22,7 +20,15 @@ export async function readDemoInput(
   if (windows.size >= 500 || window.count >= 12) return null;
   window.count++;
   windows.set(id, window);
-  const input = (await request.json().catch(() => null))?.input;
+  return request.json().catch(() => null);
+}
+
+export async function readDemoInput(
+  request: Request,
+  limit: number,
+): Promise<string | null> {
+  const body = await readDemoBody(request);
+  const input = body && typeof body === "object" && "input" in body ? body.input : null;
   return typeof input === "string" && input.length <= limit
     ? input.trim()
     : null;

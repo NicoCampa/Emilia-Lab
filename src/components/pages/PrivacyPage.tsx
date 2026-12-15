@@ -32,8 +32,8 @@ export function PrivacyPage({ liveJev, studioAssistant }: { liveJev: boolean; st
             <h2>{t("Assistente AI", "AI assistant")}</h2>
             <p>
               {t(
-                "L’assistente usa DeepSeek per generare risposte sul catalogo pubblico. Inviamo al fornitore in Cina solo contenuti pubblici del sito e una domanda predefinita nella lingua selezionata. Il sito non inoltra a DeepSeek indirizzi IP dei visitatori, identificativi o testi scritti dai visitatori. Per rispondere, il sito tratta la richiesta come descritto nella sezione Hosting. Le risposte mostrate possono contenere errori.",
-                "The assistant uses DeepSeek to generate answers about the public catalogue. We send the provider in China only public site content and a preset question in the selected language. The site does not forward visitor IP addresses, identifiers or visitor-written text to DeepSeek. The site handles your request as described under Hosting. The answers may contain errors.",
+                "I messaggi vengono elaborati sul server di Emilia Lab per capire a quali servizi si riferiscono. A DeepSeek, fornitore in Cina, inviamo solo il catalogo pubblico del sito e indicazioni predefinite sugli argomenti riconosciuti. Il sito non inoltra al fornitore il testo dei messaggi, gli indirizzi IP o gli identificativi dei visitatori. La conversazione resta aperta nella scheda corrente e le risposte AI possono contenere errori.",
+                "Emilia Lab processes messages on its server to identify the relevant services. DeepSeek, a provider in China, receives only public site content and preset prompts about the matched topics. The site does not forward message text, visitor IP addresses or identifiers to the provider. The conversation remains in the current tab and AI responses may contain errors.",
               )}
             </p>
           </section>

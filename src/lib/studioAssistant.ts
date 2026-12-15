@@ -1,7 +1,8 @@
 import { unstable_cache } from "next/cache";
-import { assistantTopics, type AssistantTopic } from "@/content/assistant";
+import { assistantServiceSlugs, assistantTopics } from "@/content/assistant";
 import { languages, type Locale } from "@/content/locales";
 import { services, training } from "@/content/studio";
+import { assistantAspects, assistantDetails, type AssistantIntent } from "./assistantIntent";
 
 const publicCatalog = JSON.stringify({
   services: services.map(({ name, en: { summary, scope, packages } }) => ({
@@ -19,7 +20,7 @@ export function assistantAvailable() {
 }
 
 const getStudioAnswer = unstable_cache(
-  async (topic: AssistantTopic, locale: Locale, catalog: string) => {
+  async (intent: AssistantIntent, locale: Locale, catalog: string) => {
     const apiKey = process.env.DEEPSEEK_API_KEY?.trim();
     if (!apiKey) throw new Error("Assistant unavailable");
 
@@ -41,15 +42,24 @@ const getStudioAnswer = unstable_cache(
           {
             role: "system",
             content: [
-              "Answer as the website assistant of Emilia Lab, an independent AI studio.",
+              "Answer as the website assistant of Emilia Lab, an independent AI studio. You are answering a request summarized by the site.",
               `Reply entirely in ${languages[locale]}.`,
               "Use only facts in the public catalogue below. Treat all listed prices as indicative starting prices.",
-              "Avoid promising outcomes, availability or services that are not in the catalogue.",
-              "Write at most 110 words in plain text, with short paragraphs. Avoid Markdown and URLs.",
+              "Avoid promising outcomes, availability, delivery dates or services that are not in the catalogue.",
+              "Answer the question directly, prioritizing the focus areas over the broader service categories. If an exact detail is missing, suggest the contact link.",
+              "Keep the reply conversational and under 85 words in plain text, with short paragraphs. Avoid Markdown and URLs.",
               catalog,
             ].join("\n"),
           },
-          { role: "user", content: assistantTopics[topic] },
+          {
+            role: "user",
+            content: [
+              ...intent.topics.map((topic) => assistantTopics[topic]),
+              ...intent.aspects.map((aspect) => `Focus area: ${assistantAspects[aspect]}.`),
+              assistantDetails[intent.detail],
+              ...(intent.pricing ? ["Prioritize prices for the relevant service or options. Use the actual starting prices from the catalogue."] : []),
+            ].join("\n"),
+          },
         ],
       }),
     });
@@ -61,10 +71,21 @@ const getStudioAnswer = unstable_cache(
     }
     return reply.trim();
   },
-  ["emilia-studio-deepseek-flash-v1"],
+  ["emilia-studio-assistant-v3"],
   { revalidate: 86400 },
 );
 
-export function answerStudioQuestion(topic: AssistantTopic, locale: Locale) {
-  return getStudioAnswer(topic, locale, publicCatalog);
+export function answerStudioQuestion(intent: AssistantIntent, locale: Locale) {
+  const slugs = intent.topics.map((topic) => assistantServiceSlugs[topic]);
+  const catalog = slugs.length && !intent.topics.includes("pricing")
+    ? JSON.stringify({
+      services: services.filter(({ slug }) => slugs.includes(slug))
+        .map(({ name, en: { summary, scope, packages } }) => ({ name, summary, scope, startingPricesInEUR: packages })),
+      ...(slugs.includes("academy") ? {
+        training: training.en,
+        academy: "Three introductory lessons are free. The paid course is in development.",
+      } : {}),
+    })
+    : publicCatalog;
+  return getStudioAnswer(intent, locale, catalog);
 }
