@@ -9,5 +9,5 @@ export async function generateMetadata() {
   );
 }
 export default function Page() {
-  return <PrivacyPage />;
+  return <PrivacyPage liveJev={Boolean(process.env.TYPESAFE_API_KEY)} />;
 }

@@ -43,6 +43,7 @@ export function Footer() {
           </Link>
           {!home && <Link href="/contatti">{t("Contatti", "Contact")}</Link>}
           <Link href="/privacy">{t("Privacy", "Privacy")}</Link>
+          <Link href="/impressum">{t("Informazioni legali", "Legal notice")}</Link>
           <span>© 2026 Emilia Lab</span>
         </div>
       </div>

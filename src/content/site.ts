@@ -113,7 +113,7 @@ export const siteContent = {
       free: "Gratuito",
       reset: "Azzera i progressi",
       saved:
-        "I progressi restano in questo browser. Nessun account necessario.",
+        "Puoi salvare i progressi su questo dispositivo quando completi una lezione.",
       upcoming: "E poi, scegli dove andare.",
       program: "Il programma in preparazione",
       availability:
@@ -140,7 +140,7 @@ export const siteContent = {
       finish: "Completa la lezione",
       done: "Lezione completata!",
       doneBody:
-        "Un passo in più. Il tuo progresso è stato aggiornato in questo browser.",
+        "Hai completato la lezione. Puoi proseguire con il percorso.",
       nextLesson: "Prossima lezione",
       allDone: "Vedi il tuo percorso",
       read: "Il concetto, in breve",
@@ -158,13 +158,17 @@ export const siteContent = {
       skip: "Vai al contenuto",
     },
     privacy: {
-      title: "I tuoi dati,\ncon semplicità.",
+      title: "Privacy e dati del browser",
       intro:
         "Puoi visitare il sito e provare gli strumenti senza creare un account.",
       sections: [
         {
-          title: "Progressi e lingua",
-          body: "Le lezioni completate e la lingua scelta vengono salvate nella memoria locale del tuo browser. Non vengono sincronizzate con un account. Puoi azzerare i progressi dalla pagina Academy o eliminare i dati del sito dal browser.",
+          title: "Titolare del trattamento",
+          body: "Il titolare del trattamento è Nicolo Campagnoli, che opera come Emilia Lab. Trovi i suoi recapiti nelle informazioni legali.",
+        },
+        {
+          title: "Cookie e memoria locale",
+          body: "Il sito non usa cookie pubblicitari, strumenti di analisi del traffico o pixel di marketing. Solo se lo scegli, salviamo in localStorage il codice della lingua e gli identificativi delle lezioni completate. Il sito non sincronizza questi dati con un account o un server. Puoi cancellarli e revocare la scelta qui sotto in qualsiasi momento (§ 25, comma 1, TDDDG e, ove applicabile, art. 6, par. 1, lett. a, GDPR). Altrimenti la memoria locale resta fino a quando la cancelli dal browser o il browser la rimuove.",
         },
         {
           title: "Esperimenti guidati",
@@ -172,15 +176,23 @@ export const siteContent = {
         },
         {
           title: "Laboratorio",
-          body: "Il controllo di visibilità invia al server il dominio pubblico indicato per leggerne la pagina iniziale. Il classificatore usa regole locali. Se disponibile, puoi scegliere di inviare il testo di esempio a TypeSafe AI per una valutazione con Jev. Usa solo esempi inventati, senza dati personali. La chat dimostrativa, il confronto fotografico e il calcolo dei tempi funzionano nel browser.",
+          body: "Il controllo di visibilità invia al server il dominio pubblico indicato per leggere la sua pagina iniziale e restituire un report. Il dominio viene usato per eseguire il controllo e il sito non conserva una cronologia delle analisi. Il classificatore delle richieste, la chat dimostrativa, il confronto fotografico e il calcolo dei tempi funzionano nel browser. Usa esempi inventati senza dati personali.",
         },
         {
           title: "Contatti",
-          body: "Il modulo di contatto prepara una bozza nella tua app email. Nessun messaggio viene inviato automaticamente. Se ci scrivi, riceviamo l’indirizzo e il contenuto che scegli di inviare per rispondere alla tua richiesta.",
+          body: "Il modulo prepara una bozza nella tua app di posta. Emilia Lab riceve il tuo indirizzo, il nome e il contenuto solo quando invii l’email. Uso questi dati per rispondere alle richieste di preventivo o di servizi (art. 6, par. 1, lett. b, GDPR, quando si tratta di misure precontrattuali richieste dall’interessato) e per gestire la corrispondenza generale (legittimo interesse a rispondere e gestire le richieste, lett. f). Conservo i messaggi per il tempo necessario a gestire la richiesta e gli eventuali seguiti. Se nasce un incarico, i documenti necessari sono conservati per gli obblighi di legge applicabili (lett. c) o per la tutela di diritti (lett. f). Il servizio di posta in ingresso è Apple iCloud Mail.",
         },
         {
           title: "Hosting",
-          body: "Il sito è ospitato su Vercel. L’erogazione del servizio può comportare il trattamento di dati tecnici di connessione da parte dell’hosting. In questa versione non abbiamo aggiunto strumenti di analisi pubblicitaria o di tracciamento marketing.",
+          body: "Il sito è ospitato da Vercel Inc. Per fornire, proteggere e diagnosticare il sito e gli strumenti richiesti, il servizio può trattare dati tecnici come l’indirizzo IP, l’ora, il browser e la risorsa richiesta (legittimo interesse a erogare e proteggere il sito, art. 6, par. 1, lett. f, GDPR). I dati tecnici sono conservati secondo le finestre di conservazione del servizio di hosting e il tempo necessario per la sicurezza e la diagnosi.",
+        },
+        {
+          title: "Destinatari e trasferimenti",
+          body: "I fornitori di hosting e posta ricevono i dati necessari a erogare i rispettivi servizi. Possono trattarli fuori dallo Spazio economico europeo, anche negli Stati Uniti. Le informative dei fornitori descrivono le garanzie di trasferimento utilizzate, incluse le clausole contrattuali standard e, ove applicabile, le decisioni di adeguatezza. Puoi scrivermi per informazioni sulle garanzie e su come ottenerne una copia.",
+        },
+        {
+          title: "I tuoi diritti",
+          body: "Puoi chiedere accesso, rettifica, cancellazione e limitazione del trattamento, esercitare la portabilità quando applicabile, opporti al trattamento basato sul legittimo interesse e revocare il consenso senza pregiudicare il trattamento precedente. Puoi presentare un reclamo all’autorità di controllo del luogo di residenza, di lavoro o della presunta violazione.",
         },
       ],
       contact: "Per domande sui dati, scrivici a",
@@ -276,7 +288,7 @@ export const siteContent = {
       minutes: "min",
       free: "Free",
       reset: "Reset progress",
-      saved: "Progress stays in this browser. No account needed.",
+      saved: "You can save your progress on this device when you complete a lesson.",
       upcoming: "Then choose where to go.",
       program: "The syllabus in development",
       availability:
@@ -303,7 +315,7 @@ export const siteContent = {
       finish: "Complete lesson",
       done: "Lesson complete!",
       doneBody:
-        "One more step. Your progress has been updated in this browser.",
+        "You’ve finished this lesson. You can continue with the course.",
       nextLesson: "Next lesson",
       allDone: "View your learning path",
       read: "The idea, in brief",
@@ -321,12 +333,16 @@ export const siteContent = {
       skip: "Skip to content",
     },
     privacy: {
-      title: "Your data,\nkept simple.",
+      title: "Privacy and browser data",
       intro: "You can explore this site and try the tools without an account.",
       sections: [
         {
-          title: "Progress and language",
-          body: "Completed lessons and your language preference are stored in your browser’s local storage. They are not synced to an account. Reset progress on the Academy page or clear the site data in your browser.",
+          title: "Data controller",
+          body: "The data controller is Nicolo Campagnoli, trading as Emilia Lab. The legal notice lists the contact details.",
+        },
+        {
+          title: "Cookies and local storage",
+          body: "The site does not use advertising cookies, traffic analytics or marketing pixels. If you choose to save them, your language code and completed lesson IDs are written to local storage. The site does not sync these saved values with an account or server. You can erase them and withdraw your choice below at any time (§ 25(1) TDDDG and, where applicable, Article 6(1)(a) GDPR). Otherwise, the browser keeps the saved data until you clear it or the browser removes it.",
         },
         {
           title: "Guided experiments",
@@ -334,15 +350,23 @@ export const siteContent = {
         },
         {
           title: "Lab",
-          body: "The visibility checker sends the public domain to the server to read its homepage. The classifier uses local rules. When available, you can choose to send sample text to TypeSafe AI for a Jev classification. Only use fictional examples without personal information. The demo chat, photo comparison and time calculator run in your browser.",
+          body: "The visibility checker sends the public domain you enter to the server to read its homepage and return a report. It uses the domain to perform the check and the site keeps no history of checks. The enquiry classifier, demo chat, photo comparison and time calculator run in your browser. Use fictional examples without personal information.",
         },
         {
           title: "Contact",
-          body: "The contact form prepares a draft in your email app. No message is sent automatically. If you write to us, we receive your address and the content you choose to send so we can answer your request.",
+          body: "The form prepares a draft in your email app. Emilia Lab receives your address, name and message only when you send it. I use these details to respond to quote and service requests (Article 6(1)(b) GDPR for pre-contractual steps you request) and to manage general correspondence (legitimate interest in handling and answering enquiries, Article 6(1)(f)). I retain messages for as long as needed to resolve the enquiry and any follow-up. If we enter an agreement, I retain relevant records to meet legal obligations (Article 6(1)(c)) or protect legal claims (Article 6(1)(f)). Apple iCloud Mail handles incoming mail.",
         },
         {
           title: "Hosting",
-          body: "The website is hosted on Vercel. Serving the site may involve the hosting provider processing technical connection data. We have not added advertising analytics or marketing tracking tools in this version.",
+          body: "Vercel Inc. hosts the site. To deliver, secure and troubleshoot the site and the tools you request, the service may process technical data such as your IP address, request time, browser and requested resource (legitimate interest in operating and securing the service, Article 6(1)(f) GDPR). Technical data is retained according to the host’s retention settings and as needed for security and diagnostics.",
+        },
+        {
+          title: "Recipients and transfers",
+          body: "The hosting and mail providers receive the data they need to deliver their services. They may process it outside the European Economic Area, including in the United States. The provider notices describe their transfer safeguards, including standard contractual clauses and adequacy decisions where applicable. You can email me for information about the safeguards and how to obtain a copy.",
+        },
+        {
+          title: "Your rights",
+          body: "You can request access, correction, erasure and restriction, exercise data portability where applicable, object to processing based on legitimate interest, and withdraw consent without affecting prior processing. You can lodge a complaint with the supervisory authority where you live, work, or where the alleged infringement took place.",
         },
       ],
       contact: "For questions about your data, write to",

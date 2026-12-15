@@ -76,6 +76,9 @@ export function ContactPage({
         <a className="email" href={`mailto:${contactEmail}`}>
           {contactEmail}
         </a>
+        <p className="fine">
+          <Link href="/impressum">{t("Informazioni legali", "Legal notice")}</Link>
+        </p>
       </div>
       <form
         className="fields"

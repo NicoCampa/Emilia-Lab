@@ -1,8 +1,14 @@
+import type { Viewport } from "next";
 import { localizedPath } from "@/content/locales";
 import { pageCopy } from "@/lib/catalog";
 import { HomePage } from "@/components/pages/HomePage";
 import { services, origin, serviceUrl } from "@/content/studio";
 import { contactEmail } from "@/content/site";
+
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: "#073d73",
+};
 
 export async function generateMetadata() {
   const { content, metadata } = await pageCopy();

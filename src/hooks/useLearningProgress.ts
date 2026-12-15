@@ -2,25 +2,32 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 import { lessons } from "@/content/lessons";
+import {
+  previousProgressStorageKey,
+  progressStorageEvent,
+  progressStorageKey,
+} from "@/lib/browserData";
 
-const key = "emilia-learning:v1";
-const eventName = "emilia-learning-change";
-let memory = "[]";
+let sessionProgress: string[] = [];
+
+function stored() {
+  try {
+    return parse(localStorage.getItem(progressStorageKey) ?? "[]");
+  } catch {
+    return [];
+  }
+}
 
 function snapshot() {
-  try {
-    return window.localStorage.getItem(key) ?? memory;
-  } catch {
-    return memory;
-  }
+  return JSON.stringify([...new Set([...stored(), ...sessionProgress])]);
 }
 
 function subscribe(callback: () => void) {
   window.addEventListener("storage", callback);
-  window.addEventListener(eventName, callback);
+  window.addEventListener(progressStorageEvent, callback);
   return () => {
     window.removeEventListener("storage", callback);
-    window.removeEventListener(eventName, callback);
+    window.removeEventListener(progressStorageEvent, callback);
   };
 }
 
@@ -37,28 +44,37 @@ function parse(value: string): string[] {
   }
 }
 
-function save(completed: string[]) {
-  memory = JSON.stringify(completed);
-  try {
-    window.localStorage.setItem(key, memory);
-  } catch {
-    /* Progress remains available for this session. */
-  }
-  window.dispatchEvent(new Event(eventName));
-}
-
 export function useLearningProgress() {
   const raw = useSyncExternalStore(subscribe, snapshot, () => "[]");
   const completed = useMemo(() => parse(raw), [raw]);
   return {
     completed,
-    complete(slug: string) {
+    complete(slug: string, remember: boolean) {
       if (!lessons.some((lesson) => lesson.slug === slug)) return;
-      const current = parse(snapshot());
-      if (!current.includes(slug)) save([...current, slug]);
+      sessionProgress = [...new Set([...sessionProgress, slug])];
+      if (remember) {
+        try {
+          const previous = parse(localStorage.getItem(previousProgressStorageKey) ?? "[]");
+          sessionProgress = [...new Set([...sessionProgress, ...previous])];
+          localStorage.setItem(progressStorageKey, snapshot());
+          localStorage.removeItem(previousProgressStorageKey);
+        } catch {
+          // Progress remains available while the website is open.
+        }
+      }
+      window.dispatchEvent(new Event(progressStorageEvent));
     },
     reset() {
-      save([]);
+      sessionProgress = [];
+      try {
+        localStorage.removeItem(progressStorageKey);
+        localStorage.removeItem(previousProgressStorageKey);
+        return true;
+      } catch {
+        return false;
+      } finally {
+        window.dispatchEvent(new Event(progressStorageEvent));
+      }
     },
   };
 }

@@ -129,7 +129,7 @@ export const services: Service[] = [
     slug: "creative",
     name: "Creative Studio",
     it: {
-      summary: "Foto di prodotto, video UGC e campagne pubblicitarie.",
+      summary: "Foto di prodotto, video UGC e campagne pubblicitarie con avatar AI.",
       pitch:
         "Da una foto del tuo prodotto a una campagna per Instagram, Facebook e TikTok. Sviluppo concept, testi e varianti che puoi mettere alla prova con il tuo pubblico.",
       scope: [
@@ -142,8 +142,8 @@ export const services: Service[] = [
           "Scrivo sceneggiature e monto dimostrazioni con creator o presentatori virtuali dichiarati. Le testimonianze vengono solo da clienti reali.",
         ],
         [
-          "Contenuti e campagne",
-          "Preparo Reel, caroselli, video pubblicitari e varianti di apertura, formato e invito all’azione per i tuoi test su Meta Ads.",
+          "Campagne pubblicitarie e avatar AI",
+          "Creo avatar AI dichiarati per presentare prodotti e servizi in Reel e video pubblicitari. Preparo anche caroselli e varianti di apertura, formato e invito all’azione per i tuoi test su Meta Ads.",
         ],
         [
           "Voci e mercati",
@@ -168,7 +168,7 @@ export const services: Service[] = [
       action: "Parliamo della campagna",
     },
     en: {
-      summary: "Product photography, UGC-style video and ad campaigns.",
+      summary: "Product photography, UGC-style video and ad campaigns with AI avatars.",
       pitch:
         "From one product photo to a campaign for Instagram, Facebook and TikTok. I develop concepts, copy and variations for you to test with your audience.",
       scope: [
@@ -181,8 +181,8 @@ export const services: Service[] = [
           "I script and edit demos with creators or clearly identified virtual presenters. Testimonials come only from real customers.",
         ],
         [
-          "Content and campaigns",
-          "Reels, carousels, video ads and variations of hooks, formats and calls to action for Meta ad tests.",
+          "Ad campaigns and AI avatars",
+          "I create clearly labelled AI avatars to present products and services in Reels and video ads. I also produce carousels and variations of hooks, formats and calls to action for Meta ad tests.",
         ],
         [
           "Voice and localization",

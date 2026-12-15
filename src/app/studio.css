@@ -1,8 +1,13 @@
 :root {
   --ink: #101010;
+  --landscape-blue: #073d73;
   --rule: #ccc;
   --paper: #f3f3f3;
-  --gutter: clamp(20px, 3.9vw, 95px);
+  --gutter: max(
+    clamp(20px, 3.9vw, 95px),
+    env(safe-area-inset-left),
+    env(safe-area-inset-right)
+  );
   --space: clamp(50px, 6.1vw, 110px);
   --lead: clamp(19px, 1.95vw, 34px);
 }
@@ -99,11 +104,22 @@
   background: transparent;
   border: none;
 }
+html:has(.site-header.over-photo) {
+  background-color: var(--landscape-blue);
+}
+html:has(.site-header.over-photo) body {
+  /* iOS Safari samples the page background for the status bar at scroll top. */
+  background-color: var(--landscape-blue);
+}
+body:has(.site-header.over-photo) main {
+  background-color: var(--white);
+}
 .header-inner {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  min-height: clamp(76px, 6.1vw, 116px);
+  min-height: calc(clamp(76px, 6.1vw, 116px) + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
   font-size: clamp(16px, 1.36vw, 26px);
   font-weight: 600;
   letter-spacing: -0.024em;
@@ -237,6 +253,34 @@ html:has(.language-dialog[open]) {
 .language-list button:focus-visible {
   outline-offset: -3px;
 }
+.remember-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6em;
+  font-size: 15px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.remember-choice input {
+  appearance: auto;
+  accent-color: var(--emerald);
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  margin-top: 0.15em;
+}
+.browser-preference > a,
+.browser-storage-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 13px;
+  text-decoration: underline;
+}
+.lesson-finish {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
 .language-list button:hover,
 .language-heading button:hover {
   background: #f1f1f1;
@@ -265,7 +309,7 @@ html:has(.language-dialog[open]) {
 }
 .landscapes {
   position: relative;
-  background: #114674;
+  background: var(--landscape-blue);
   isolation: isolate;
 }
 .landscapes picture,
@@ -329,7 +373,7 @@ html:has(.language-dialog[open]) {
   align-items: center;
   gap: 3.3vw;
   position: absolute;
-  bottom: clamp(24px, 4.1vh, 60px);
+  bottom: calc(clamp(24px, 4.1vh, 60px) + env(safe-area-inset-bottom));
   width: 100%;
   font-size: clamp(15px, 1.3vw, 24px);
   letter-spacing: -0.015em;
@@ -577,6 +621,7 @@ html:has(.language-dialog[open]) {
 }
 .footer-line {
   padding: clamp(30px, 2.6vw, 60px) 0;
+  padding-bottom: calc(clamp(30px, 2.6vw, 60px) + env(safe-area-inset-bottom));
   justify-content: flex-start;
   gap: 2.7vw;
   border-top: 1px solid currentColor;

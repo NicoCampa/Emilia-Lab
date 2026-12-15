@@ -1047,6 +1047,12 @@ svg {
   text-decoration: underline;
   overflow-wrap: anywhere;
 }
+.privacy-content address {
+  font-style: normal;
+}
+.privacy-controls {
+  margin-top: 20px;
+}
 .not-found {
   padding-block: 100px 130px;
 }

@@ -27,13 +27,14 @@ export function LessonPage({ slug }: { slug: string }) {
   const [variant, setVariant] = useState(0);
   const [answer, setAnswer] = useState<number | null>(null);
   const [finished, setFinished] = useState(false);
+  const [rememberProgress, setRememberProgress] = useState(false);
   const stage = useRef<HTMLElement>(null);
   function go(next: number) {
     setStep(next);
     requestAnimationFrame(() => stage.current?.focus({ preventScroll: false }));
   }
   function finish() {
-    complete(slug);
+    complete(slug, rememberProgress);
     setFinished(true);
     requestAnimationFrame(() => stage.current?.focus({ preventScroll: false }));
   }
@@ -250,15 +251,28 @@ export function LessonPage({ slug }: { slug: string }) {
                         <ArrowRight size={18} aria-hidden="true" />
                       </button>
                     ) : (
-                      <button
-                        type="button"
-                        className="button button-primary"
-                        disabled={answer !== lesson.correctAnswer}
-                        onClick={finish}
-                      >
-                        {copy.finish}
-                        <Check size={18} aria-hidden="true" />
-                      </button>
+                      <div className="lesson-finish">
+                        <label className="remember-choice">
+                          <input
+                            type="checkbox"
+                            checked={rememberProgress}
+                            onChange={(event) => setRememberProgress(event.target.checked)}
+                          />
+                          {t("Salva i progressi su questo dispositivo", "Save my progress on this device")}
+                        </label>
+                        <Link className="browser-storage-link" href="/privacy#browser-data">
+                          {t("Opzioni di memoria locale", "Local storage settings")}
+                        </Link>
+                        <button
+                          type="button"
+                          className="button button-primary"
+                          disabled={answer !== lesson.correctAnswer}
+                          onClick={finish}
+                        >
+                          {copy.finish}
+                          <Check size={18} aria-hidden="true" />
+                        </button>
+                      </div>
                     )}
                   </div>
                 </>

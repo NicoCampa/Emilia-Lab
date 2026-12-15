@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/learn",
     "/playground",
     "/privacy",
+    "/impressum",
     ...services.map((s) => serviceUrl(s.slug)),
     ...tools.map((t) => toolUrl(t.slug)),
     ...lessons.map((l) => "/learn/" + l.slug),
