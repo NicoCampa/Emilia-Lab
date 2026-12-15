@@ -14,6 +14,7 @@ export default async function Page() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Emilia Lab",
+    logo: origin + "/brand/bee.png",
     url: origin + localizedPath("/", locale),
     email: contactEmail,
     description: content.meta.description,

@@ -24,8 +24,11 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL("https://emilia-lab.vercel.app"),
   icons: {
-    icon: "/emilia-logo.png",
-    apple: "/emilia-logo.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/brand/favicon.svg", type: "image/svg+xml", sizes: "any" },
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
   },
 };
 
