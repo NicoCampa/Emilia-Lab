@@ -14,7 +14,10 @@ function Landscapes() {
     "L’AI per la tua\nimpresa.",
     "AI for your\nbusiness.",
   ).split("\n");
-  const [slide, show] = useState(0);
+  const [{ slide, previous }, setScene] = useState<{ slide: number; previous: number | null }>({
+    slide: 0,
+    previous: null,
+  });
   const scenes = [
     [
       "colli",
@@ -32,9 +35,18 @@ function Landscapes() {
       t("Le torri di Bologna al crepuscolo", "Bologna’s towers at twilight"),
     ],
   ];
+
+  function changeScene(direction: number) {
+    setScene(({ slide }) => ({
+      slide: (slide + direction + scenes.length) % scenes.length,
+      previous: slide,
+    }));
+  }
+
   return (
     <section
       className="landscapes"
+      data-scene-changed={previous !== null}
       aria-label={t(
         "Paesaggi dell’Emilia-Romagna",
         "Emilia-Romagna landscapes",
@@ -42,7 +54,7 @@ function Landscapes() {
     >
       {scenes.map(([name, alt], i) => (
         <picture
-          className={slide === i ? "active" : ""}
+          className={slide === i ? "active" : previous === i ? "previous" : ""}
           key={name}
           aria-hidden={i !== slide}
         >
@@ -78,11 +90,12 @@ function Landscapes() {
         </div>
         <div className="scene-controls">
           <div className="scene-count" aria-live="polite">
-            <span className="sr-only">{scenes[slide][1]}</span>0{slide + 1}
-            <span className="scene-line">
-              <span style={{ width: `${((slide + 1) * 100) / 3}%` }} />
+            <span className="sr-only">{scenes[slide][1]}</span>
+            {String(slide + 1).padStart(2, "0")}
+            <span className="scene-line" aria-hidden="true">
+              <span style={{ transform: `scaleX(${(slide + 1) / scenes.length})` }} />
             </span>
-            03
+            {String(scenes.length).padStart(2, "0")}
           </div>
           <span className="scene-caption">
             {t("Paesaggi generati con AI", "AI-generated landscapes")}
@@ -97,7 +110,7 @@ function Landscapes() {
                     ? t("Paesaggio successivo", "Next landscape")
                     : t("Paesaggio precedente", "Previous landscape")
                 }
-                onClick={() => show((n) => (n + (i ? 1 : 2)) % 3)}
+                onClick={() => changeScene(i ? 1 : -1)}
               >
                 <Icon aria-hidden="true" />
               </button>
