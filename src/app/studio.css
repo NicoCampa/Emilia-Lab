@@ -115,20 +115,18 @@
   min-height: 44px;
 }
 .brand {
-  display: block;
-  width: clamp(154px, 15.8vw, 284px);
-  height: auto;
-  color: #141411;
-  /* The wings sit above the letters. Center the lettering optically. */
-  transform: translateY(-8%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: clamp(23px, 2.3vw, 40px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.046em;
+  white-space: nowrap;
 }
-.over-photo:not(.nav-open) .brand,
-.sunset .brand {
-  color: white;
-}
-.over-photo:not(.nav-open) .bee,
-.sunset .bee {
-  fill: #ffbf24;
+.brand svg {
+  width: 1.6em;
+  height: 1.6em;
 }
 .over-photo:not(.nav-open) .header-inner,
 .sunset .studio-wrap,
@@ -1400,7 +1398,7 @@ html:not(:lang(it), :lang(en)) .service-row h3 {
     column-gap: 4px;
   }
   .brand {
-    width: 136px;
+    font-size: 21px;
   }
   .language-switch {
     font-size: 14px;

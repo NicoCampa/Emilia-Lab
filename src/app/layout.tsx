@@ -25,10 +25,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://emilia-lab.vercel.app"),
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
-      { url: "/brand/favicon.svg", type: "image/svg+xml", sizes: "any" },
+      { url: "/favicon.ico?v=2", sizes: "16x16 32x32 48x48" },
+      { url: "/brand/favicon.svg?v=2", type: "image/svg+xml", sizes: "any" },
     ],
-    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+    apple: { url: "/apple-touch-icon.png?v=2", sizes: "180x180" },
   },
 };
 
