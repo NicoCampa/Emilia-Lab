@@ -3,7 +3,9 @@ import { Manrope, Instrument_Serif } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { Navbar } from "@/components/Navbar";
+import { StudioAssistant } from "@/components/StudioAssistant";
 import { pageCopy } from "@/lib/catalog";
+import { assistantAvailable } from "@/lib/studioAssistant";
 import "./globals.css";
 import "./studio.css";
 
@@ -56,6 +58,7 @@ export default async function RootLayout({
             {children}
           </main>
           <Footer />
+          {assistantAvailable() && <StudioAssistant />}
         </LanguageProvider>
       </body>
     </html>

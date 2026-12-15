@@ -5,7 +5,7 @@ import Link from "@/components/Link";
 import { BrowserPrivacyControls } from "@/components/BrowserPrivacyControls";
 import { useLanguage } from "../LanguageProvider";
 
-export function PrivacyPage({ liveJev }: { liveJev: boolean }) {
+export function PrivacyPage({ liveJev, studioAssistant }: { liveJev: boolean; studioAssistant: boolean }) {
   const { content, t } = useLanguage();
   const [controller, storage, playground, lab, contact, hosting, transfers, rights] =
     content.privacy.sections;
@@ -27,6 +27,17 @@ export function PrivacyPage({ liveJev }: { liveJev: boolean }) {
           <p>{storage.body}</p>
           <BrowserPrivacyControls />
         </section>
+        {studioAssistant && (
+          <section id="studio-assistant">
+            <h2>{t("Assistente AI", "AI assistant")}</h2>
+            <p>
+              {t(
+                "L’assistente usa DeepSeek per generare risposte sul catalogo pubblico. Inviamo al fornitore in Cina solo contenuti pubblici del sito e una domanda predefinita nella lingua selezionata. Il sito non inoltra a DeepSeek indirizzi IP dei visitatori, identificativi o testi scritti dai visitatori. Per rispondere, il sito tratta la richiesta come descritto nella sezione Hosting. Le risposte mostrate possono contenere errori.",
+                "The assistant uses DeepSeek to generate answers about the public catalogue. We send the provider in China only public site content and a preset question in the selected language. The site does not forward visitor IP addresses, identifiers or visitor-written text to DeepSeek. The site handles your request as described under Hosting. The answers may contain errors.",
+              )}
+            </p>
+          </section>
+        )}
         {[playground, lab, contact, hosting, transfers, rights].map((section) => (
           <section key={section.title}>
             <h2>{section.title}</h2>
