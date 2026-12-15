@@ -177,7 +177,7 @@ html:has(.language-dialog[open]) {
   overflow: hidden;
 }
 .language-dialog {
-  width: min(660px, calc(100vw - 28px));
+  width: min(400px, calc(100vw - 28px));
   border: 0;
   border-radius: 20px;
   margin: auto;
@@ -202,7 +202,6 @@ html:has(.language-dialog[open]) {
 }
 .language-heading,
 .language-heading button,
-.language-search,
 .language-list button {
   display: flex;
   align-items: center;
@@ -222,40 +221,15 @@ html:has(.language-dialog[open]) {
   border-radius: 50%;
   background: var(--paper);
 }
-.language-search {
-  padding-inline: 16px;
-  min-height: 48px;
-  border: 1px solid #c0c0c0;
-  border-radius: 12px;
-}
-.language-search:focus-within {
-  border-color: currentColor;
-  box-shadow: 0 0 0 1px currentColor;
-}
-.language-search input {
-  width: 100%;
-  min-width: 0;
-  outline: none;
-  font-size: 16px;
-  font-weight: 500;
-  background: transparent;
-}
 .language-list {
   overflow: auto;
   overscroll-behavior: contain;
-  height: 460px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-content: start;
   gap: 4px;
-  padding-inline-end: 4px;
-}
-.language-list p {
-  grid-column: 1/-1;
-  padding: 20px 6px;
 }
 .language-list button {
   text-align: start;
+  min-height: 44px;
   padding: 10px 14px;
   border-radius: 12px;
   font-weight: 650;
@@ -267,25 +241,12 @@ html:has(.language-dialog[open]) {
 .language-heading button:hover {
   background: #f1f1f1;
 }
-.language-list small {
-  display: block;
-  color: #626262;
-  margin-top: 3px;
-  font-size: 13px;
-  font-weight: 500;
-}
 .language-list [aria-pressed="true"],
 .language-list [aria-pressed="true"]:hover {
   background: #111;
   color: #fff;
 }
-.language-list [aria-pressed="true"] small {
-  color: #ddd;
-}
 @media (max-width: 540px) {
-  .language-list {
-    grid-template-columns: 1fr;
-  }
   .language-dialog > div {
     max-height: 85dvh;
     gap: 12px;
@@ -1420,34 +1381,4 @@ html:not(:lang(it), :lang(en)) .service-row h3 {
   .language-switch {
     font-size: 14px;
   }
-}
-[dir="rtl"] .email,
-[dir="rtl"] .photo-slider,
-[dir="rtl"] .scene-count,
-[dir="rtl"] .scene-arrows {
-  direction: ltr;
-}
-@media (max-width: 760px) {
-  [dir="rtl"] .scene-arrows {
-    left: 0;
-    right: auto;
-  }
-}
-[dir="rtl"] .academy-band img {
-  left: 0;
-  right: auto;
-}
-[dir="rtl"] .scene-arrows {
-  margin-inline-start: 0;
-  margin-inline-end: auto;
-}
-[dir="rtl"] .scene-copy {
-  text-shadow: 0 2px 8px #0005;
-}
-[dir="rtl"] .scene-copy .pill {
-  text-shadow: none;
-}
-[dir="rtl"] .back svg,
-[dir="rtl"] .back-link svg {
-  transform: scaleX(-1);
 }

@@ -41,7 +41,6 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      dir={locale === "yi" ? "rtl" : "ltr"}
       className={`${manrope.variable} ${serif.variable}`}
       data-scroll-behavior="smooth"
     >

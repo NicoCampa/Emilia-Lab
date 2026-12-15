@@ -73,11 +73,10 @@ function messages() {
   return [...keys].sort();
 }
 
-test("all EU languages and every registered translation have complete catalogs", () => {
-  for (const code of "bg hr cs da nl en et fi fr de el hu ga it lv lt mt pl pt ro sk sl es sv".split(
-    " ",
-  ))
-    assert.ok(isLocale(code));
+test("the five supported languages have complete catalogs", () => {
+  assert.deepEqual(locales, ["it", "en", "es", "fr", "de"]);
+  assert.equal(isLocale("pl"), false);
+  assert.equal(isLocale("yi"), false);
   assert.deepEqual(
     readdirSync("src/locales")
       .filter((f) => f.endsWith(".json"))
@@ -140,8 +139,8 @@ test("language links preserve fragments and quote parameters", () => {
   assert.equal(localizedPath("/#servizi", "fr"), "/fr#servizi");
   assert.equal(localizedPath("#formazione", "de"), "#formazione");
   assert.equal(
-    localizedPath(contactUrl("web", 3), "pl"),
-    "/pl/contatti?servizio=web&opzione=3",
+    localizedPath(contactUrl("web", 3), "es"),
+    "/es/contatti?servizio=web&opzione=3",
   );
   for (const code of locales) {
     for (const path of [
