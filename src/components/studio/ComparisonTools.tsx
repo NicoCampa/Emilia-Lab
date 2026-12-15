@@ -1,14 +1,14 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import { useCopy, useLanguage } from "../LanguageProvider";
 import { experiments } from "@/content/experiments";
 
 export function Compare() {
-  const { language } = useLanguage();
+  const { localize } = useLanguage();
   const t = useCopy();
-  const sample = experiments[language][0];
+  const sample = localize(experiments)[0];
   const [texts, set] = useState(sample.responses[1]);
   const [keyword, change] = useState(t("esempio", "example"));
   const [vote, choose] = useState<number | null>(null);
@@ -127,7 +127,7 @@ export function Compare() {
 
 export function Savings() {
   const t = useCopy();
-  const { language } = useLanguage();
+  const { locale } = useLanguage();
   const rows = [
     [t("Operazioni a settimana", "Tasks each week"), 1, 500, 40],
     [t("Minuti per operazione", "Minutes per task"), 1, 120, 15],
@@ -138,7 +138,7 @@ export function Savings() {
   const [tasks, minutes, percent, cost] = values;
   const hours = (((((tasks * minutes) / 60) * percent) / 100) * 52) / 12;
   const format = (num: number) =>
-    num.toLocaleString(language === "it" ? "it-IT" : "en-GB", {
+    num.toLocaleString(locale, {
       maximumFractionDigits: 1,
     });
   return (

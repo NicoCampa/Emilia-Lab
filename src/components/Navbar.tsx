@@ -1,15 +1,17 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "./LanguageProvider";
+import { LanguagePicker } from "./LanguagePicker";
+import { splitPath } from "@/content/locales";
 import { BrandMark } from "./BrandMark";
 
 export function Navbar() {
-  const { content, language, setLanguage } = useLanguage();
-  const pathname = usePathname();
+  const { content, t } = useLanguage();
+  const { path: pathname } = splitPath(usePathname());
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
@@ -17,7 +19,7 @@ export function Navbar() {
     { href: "/#servizi", label: content.nav.services },
     { href: "/#progetti", label: content.nav.projects },
     { href: "/laboratorio", label: content.nav.lab },
-    { href: "/learn", label: "Academy" },
+    { href: "/learn", label: t("Academy", "Academy") },
   ];
 
   useEffect(() => {
@@ -55,16 +57,14 @@ export function Navbar() {
         <div className="studio-wrap header-inner">
           <Link
             href="/"
-            aria-label="Emilia Lab — Home"
+            aria-label={"Emilia Lab — " + t("Home", "Homepage")}
             onClick={() => setOpen(false)}
           >
             <BrandMark />
           </Link>
           <nav
             className="desktop-nav"
-            aria-label={
-              language === "it" ? "Navigazione principale" : "Main navigation"
-            }
+            aria-label={t("Navigazione principale", "Main navigation")}
           >
             {links.map((link) => (
               <Link
@@ -77,24 +77,7 @@ export function Navbar() {
             ))}
           </nav>
           <div className="header-actions">
-            <div
-              className="language-switch"
-              role="group"
-              aria-label={language === "it" ? "Lingua" : "Language"}
-            >
-              {(["it", "en"] as const).map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  lang={item}
-                  aria-label={item === "it" ? "Italiano" : "English"}
-                  aria-pressed={language === item}
-                  onClick={() => setLanguage(item)}
-                >
-                  {item.toUpperCase()}
-                </button>
-              ))}
-            </div>
+            <LanguagePicker onOpen={() => setOpen(false)} />
             <Link
               className="pill header-cta"
               onClick={() => setOpen(false)}
@@ -120,9 +103,7 @@ export function Navbar() {
           <nav
             className="mobile-nav"
             id="mobile-navigation"
-            aria-label={
-              language === "it" ? "Navigazione mobile" : "Mobile navigation"
-            }
+            aria-label={t("Navigazione mobile", "Mobile navigation")}
           >
             {links.map((link) => (
               <Link

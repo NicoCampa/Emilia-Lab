@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
+import { splitPath } from "@/content/locales";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { BrandMark } from "./BrandMark";
@@ -9,7 +10,7 @@ import { contactEmail } from "@/content/site";
 
 export function Footer() {
   const t = useCopy();
-  const home = usePathname() === "/";
+  const home = splitPath(usePathname()).path === "/";
   return (
     <footer className={home ? "sunset" : "studio-footer"}>
       {home && (
@@ -37,11 +38,11 @@ export function Footer() {
           </div>
         )}
         <div className="footer-line">
-          <Link href="/" aria-label="Emilia Lab — Home">
+          <Link href="/" aria-label={"Emilia Lab — " + t("Home", "Homepage")}>
             <BrandMark />
           </Link>
           {!home && <Link href="/contatti">{t("Contatti", "Contact")}</Link>}
-          <Link href="/privacy">Privacy</Link>
+          <Link href="/privacy">{t("Privacy", "Privacy")}</Link>
           <span>© 2026 Emilia Lab</span>
         </div>
       </div>

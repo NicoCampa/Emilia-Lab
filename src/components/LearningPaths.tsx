@@ -14,7 +14,7 @@ export function LearningPaths({
   includeIntro?: boolean;
   upcomingOnly?: boolean;
 }) {
-  const { content, language } = useLanguage();
+  const { content, t } = useLanguage();
   const [program, setProgram] = useState<number | null>(null);
   const paths = content.paths;
   return (
@@ -74,7 +74,7 @@ export function LearningPaths({
                     ))}
                   </ul>
                   <p>{content.learn.availability}</p>
-                  <a className="inline-link" href={earlyAccessUrl(language)}>
+                  <a className="inline-link" href={earlyAccessUrl(t)}>
                     {content.learn.notify}
                     <ArrowRight size={16} aria-hidden="true" />
                   </a>

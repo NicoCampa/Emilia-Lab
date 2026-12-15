@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import {
   ArrowRight,
   Check,
@@ -18,7 +18,7 @@ import { LearningPaths } from "../LearningPaths";
 import { Button } from "../Button";
 
 export function LearnPage() {
-  const { content, language } = useLanguage();
+  const { content, localize } = useLanguage();
   const copy = content.learn;
   const t = useCopy();
   const { completed, reset } = useLearningProgress();
@@ -34,7 +34,8 @@ export function LearnPage() {
               <ArrowRight size={20} aria-hidden="true" />
             </Link>
             <Link href="/playground" className="line-link">
-              Playground <ArrowRight size={20} aria-hidden="true" />
+              {t("Playground", "AI playground")}{" "}
+              <ArrowRight size={20} aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -98,8 +99,8 @@ export function LearnPage() {
                     <span className="lesson-duration">
                       {lesson.duration} {copy.minutes}
                     </span>
-                    <h3>{lesson[language].title}</h3>
-                    <p>{lesson[language].description}</p>
+                    <h3>{localize(lesson).title}</h3>
+                    <p>{localize(lesson).description}</p>
                   </div>
                   <span className="lesson-go">
                     <span>{done ? copy.review : copy.start}</span>
@@ -120,7 +121,7 @@ export function LearnPage() {
               <p>{copy.completeBody}</p>
             </div>
             <Button href="/playground" variant="secondary">
-              Playground
+              {t("Playground", "AI playground")}
             </Button>
           </div>
         </section>
@@ -135,7 +136,7 @@ export function LearnPage() {
             )}
           </p>
         </div>
-        <Offers items={training[language]} slug="academy" />
+        <Offers items={localize(training)} slug="academy" />
       </section>
       <section className="paths-section section-space">
         <div className="container">
@@ -146,7 +147,7 @@ export function LearnPage() {
                 "Corso in preparazione. Prezzo previsto di 99 € in un’unica soluzione per 12 mesi di accesso, senza rinnovo automatico.",
                 "Course in development. Planned price of €99 for 12 months of access, paid once with no automatic renewal.",
               )}{" "}
-              <a className="inline-link" href={earlyAccessUrl(language)}>
+              <a className="inline-link" href={earlyAccessUrl(t)}>
                 {copy.notify}
               </a>
             </p>

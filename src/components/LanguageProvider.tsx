@@ -5,46 +5,60 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
   type ReactNode,
 } from "react";
-import { type Language, siteContent } from "@/content/site";
+import { siteContent } from "@/content/site";
+import {
+  isLocale,
+  localizedPath,
+  translator,
+  type Catalog,
+  type Locale,
+} from "@/content/locales";
 
-type LanguageContextValue = {
-  language: Language;
-  setLanguage: (language: Language) => void;
-  content: (typeof siteContent)[Language];
+type Settings = { locale: Locale; catalog: Catalog };
+type LanguageContextValue = ReturnType<typeof translator> & {
+  locale: Locale;
+  content: typeof siteContent.it;
 };
 const LanguageContext = createContext<LanguageContextValue | null>(null);
+const preference = "emilia-language";
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("it");
+export function rememberLanguage(locale: Locale) {
+  try {
+    localStorage.setItem(preference, locale);
+  } catch {
+    // The URL also carries the selection when storage is disabled.
+  }
+}
+
+export function LanguageProvider({
+  children,
+  locale,
+  catalog,
+}: Settings & { children: ReactNode }) {
   useEffect(() => {
-    try {
-      const stored = window.localStorage.getItem("emilia-language");
-      if (stored === "it" || stored === "en") setLanguageState(stored);
-    } catch {
-      /* The site also works when browser storage is unavailable. */
+    // An explicit language link always wins. Only restore on a bare home visit.
+    if (locale !== "it") {
+      rememberLanguage(locale);
+    } else if (
+      location.pathname === "/" &&
+      !location.search &&
+      !location.hash
+    ) {
+      try {
+        const saved = localStorage.getItem(preference);
+        if (isLocale(saved) && saved !== "it")
+          location.replace(localizedPath("/", saved));
+      } catch {
+        // Private browsing may disable storage.
+      }
     }
-  }, []);
-  useEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
-  const value = useMemo(
-    () => ({
-      language,
-      content: siteContent[language],
-      setLanguage(next: Language) {
-        setLanguageState(next);
-        try {
-          window.localStorage.setItem("emilia-language", next);
-        } catch {
-          /* Keep the in-memory preference. */
-        }
-      },
-    }),
-    [language],
-  );
+  }, [locale]);
+  const value = useMemo(() => {
+    const { t, localize } = translator(locale, catalog);
+    return { locale, t, localize, content: localize(siteContent) };
+  }, [locale, catalog]);
   return (
     <LanguageContext.Provider value={value}>
       {children}
@@ -60,7 +74,5 @@ export function useLanguage() {
 }
 
 export function useCopy() {
-  const { language } = useLanguage();
-  return (italian: string, english: string) =>
-    language === "it" ? italian : english;
+  return useLanguage().t;
 }

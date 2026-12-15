@@ -1,36 +1,33 @@
+import { localizedPath } from "@/content/locales";
+import { pageCopy } from "@/lib/catalog";
 import { HomePage } from "@/components/pages/HomePage";
 import { services, origin, serviceUrl } from "@/content/studio";
-import { contactEmail, siteContent } from "@/content/site";
+import { contactEmail } from "@/content/site";
 
-export const metadata = {
-  alternates: { canonical: "/" },
-  openGraph: {
-    ...siteContent.it.meta,
-    url: origin,
-    locale: "it_IT",
-    images: ["/studio/colli.webp"],
-  },
-};
-
-export default function Page() {
+export async function generateMetadata() {
+  const { content, metadata } = await pageCopy();
+  return metadata("/", content.meta.title, content.meta.description);
+}
+export default async function Page() {
+  const { locale, content, localize, t } = await pageCopy();
   const studio = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Emilia Lab",
-    url: origin,
+    url: origin + localizedPath("/", locale),
     email: contactEmail,
-    description: siteContent.it.meta.description,
+    description: content.meta.description,
     areaServed: "IT",
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Servizi",
+      name: content.nav.services,
       itemListElement: services.map((service) => ({
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: service.name,
-          description: service.it.summary,
-          url: origin + serviceUrl(service.slug),
+          name: t(service.name, service.name),
+          description: localize(service).summary,
+          url: origin + localizedPath(serviceUrl(service.slug), locale),
         },
       })),
     },

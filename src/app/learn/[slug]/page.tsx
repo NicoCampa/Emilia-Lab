@@ -1,29 +1,17 @@
-import type { Metadata } from "next";
+import { pageCopy } from "@/lib/catalog";
 import { notFound } from "next/navigation";
 import { lessons } from "@/content/lessons";
 import { LessonPage } from "@/components/pages/LessonPage";
-export function generateStaticParams() {
-  return lessons.map((lesson) => ({ slug: lesson.slug }));
-}
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+type Props = { params: Promise<{ slug: string }> };
+export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const lesson = lessons.find((item) => item.slug === slug);
-  return {
-    title: lesson
-      ? `${lesson.it.title} — Emilia Lab`
-      : "Lezione non trovata — Emilia Lab",
-    description: lesson?.it.description,
-  };
+  const lesson = lessons.find((l) => l.slug === slug);
+  if (!lesson) notFound();
+  const { localize, metadata } = await pageCopy();
+  const { title, description } = localize(lesson);
+  return metadata("/learn/" + slug, title + " — Emilia Lab", description);
 }
-export default async function Page({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function Page({ params }: Props) {
   const { slug } = await params;
   if (!lessons.some((lesson) => lesson.slug === slug)) notFound();
   return <LessonPage key={slug} slug={slug} />;

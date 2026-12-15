@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import { pageCopy } from "@/lib/catalog";
 import { LearnPage } from "@/components/pages/LearnPage";
-export const metadata: Metadata = {
-  title: "Academy e formazione AI — Emilia Lab",
-  description:
-    "Tre lezioni gratuite per capire il contesto, scegliere un modello e verificare le risposte. Impara l’AI con esperimenti guidati.",
-};
+export async function generateMetadata() {
+  const { content, t, metadata } = await pageCopy();
+  return metadata(
+    "/learn",
+    t("Academy e formazione AI", "Academy and AI training") + " — Emilia Lab",
+    content.learn.body,
+  );
+}
 export default function Page() {
   return <LearnPage />;
 }

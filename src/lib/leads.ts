@@ -5,17 +5,25 @@ export const criteria = {
   review: "Other, missing information, conflicting or unclear intent.",
 };
 export type Intent = keyof typeof criteria;
-export function localIntent(text: string): Intent {
+export function localIntent(
+  text: string,
+  localized: Partial<Record<Intent, boolean>> = {},
+): Intent {
   const intents: Intent[] = [];
   if (
+    localized.buy ||
     /\b(compr(?:are|erei|o|iamo|a)|acquist\w*|buy\w*|purchas\w*)\b/i.test(text)
   )
     intents.push("buy");
-  if (/\b(affitt\w*|locazione|rent\w*|lease)\b/i.test(text))
+  if (localized.rent || /\b(affitt\w*|locazione|rent\w*|lease)\b/i.test(text))
     intents.push("rent");
-  if (/\b(vend\w*|sell\w*|valuation|valutazione)\b/i.test(text))
+  if (
+    localized.sell ||
+    /\b(vend\w*|sell\w*|valuation|valutazione)\b/i.test(text)
+  )
     intents.push("sell");
   return intents.length === 1 &&
+    !localized.review &&
     !/\b(no|non|not|don.t|senza|without)\b/i.test(text)
     ? intents[0]
     : "review";

@@ -6,13 +6,14 @@ import { experiments } from "@/content/experiments";
 import { useLanguage } from "./LanguageProvider";
 
 export function ModelComparison({ expanded = false }: { expanded?: boolean }) {
-  const { content, language } = useLanguage();
+  const { content, localize, t } = useLanguage();
   const copy = content.playground;
   const [scenario, setScenario] = useState(0);
   const [mode, setMode] = useState(1);
   const [choice, setChoice] = useState<number | null>(null);
   const id = useId();
-  const example = experiments[language][scenario];
+  const examples = localize(experiments);
+  const example = examples[scenario];
   function changeMode(value: number) {
     setMode(value);
     setChoice(null);
@@ -30,7 +31,7 @@ export function ModelComparison({ expanded = false }: { expanded?: boolean }) {
               setChoice(null);
             }}
           >
-            {experiments[language].map((item, index) => (
+            {examples.map((item, index) => (
               <option key={index} value={index}>
                 {item.title}
               </option>
@@ -60,9 +61,7 @@ export function ModelComparison({ expanded = false }: { expanded?: boolean }) {
         <div
           className="segmented-control"
           role="group"
-          aria-label={
-            language === "it" ? "Contesto del prompt" : "Prompt context"
-          }
+          aria-label={t("Contesto del prompt", "Prompt context")}
         >
           {[copy.generic, copy.context].map((label, index) => (
             <button

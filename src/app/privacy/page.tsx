@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import { pageCopy } from "@/lib/catalog";
 import { PrivacyPage } from "@/components/pages/PrivacyPage";
-export const metadata: Metadata = {
-  title: "Privacy — Emilia Lab",
-  description:
-    "Come funzionano i dati, la lingua e i progressi nella prima versione di Emilia Lab.",
-};
+export async function generateMetadata() {
+  const { content, metadata } = await pageCopy();
+  return metadata(
+    "/privacy",
+    content.footer.privacy + " — Emilia Lab",
+    content.privacy.intro,
+  );
+}
 export default function Page() {
   return <PrivacyPage />;
 }

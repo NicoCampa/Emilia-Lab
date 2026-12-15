@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useState } from "react";
 import { ArrowUpRight, Copy } from "lucide-react";
 import { contactEmail } from "@/content/site";
@@ -14,17 +14,17 @@ export function ContactPage({
   option: number;
 }) {
   const t = useCopy();
-  const { language } = useLanguage();
+  const { localize } = useLanguage();
   const choices = [
     ...services.map((s) => ({
       slug: s.slug,
-      name: s.name,
-      items: s[language].packages,
+      name: t(s.name, s.name),
+      items: localize(s).packages,
     })),
     {
       slug: "academy",
       name: t("Consulenza e formazione", "Consulting and training"),
-      items: training[language],
+      items: localize(training),
     },
     { slug: "altro", name: t("Altro progetto", "Another project"), items: [] },
   ];
@@ -43,8 +43,13 @@ export function ContactPage({
       ? t("Prima analisi gratuita", "Free initial review")
       : current.name);
   const body = [
-    t("Ciao, sono ", "Hi, I’m ") + name.trim() + ".",
-    t("Mi interessa", "I’m interested in") + " " + selected + ".",
+    t("Ciao, sono {name}.", "Hello, my name is {name}.").replace("{name}", () =>
+      name.trim(),
+    ),
+    t("Mi interessa {project}.", "I’m interested in {project}.").replace(
+      "{project}",
+      () => selected,
+    ),
     "",
     text.trim(),
   ].join("\n");
@@ -152,7 +157,7 @@ export function ContactPage({
             "Si aprirà una bozza nella tua app di posta. Controllala e inviala da lì, oppure copia il testo e scrivimi direttamente.",
             "Review and send the draft from your email app, or copy it and email me directly.",
           )}{" "}
-          <Link href="/privacy">Privacy</Link>
+          <Link href="/privacy">{t("Privacy", "Privacy")}</Link>
         </p>
         <div className="actions">
           <button className="pill" type="submit" disabled={!valid}>

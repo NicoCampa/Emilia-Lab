@@ -1,22 +1,22 @@
 "use client";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import Image from "next/image";
 import { contactUrl, toolUrl, tools, type Service } from "@/content/studio";
 import { useCopy, useLanguage } from "../LanguageProvider";
 import { Offers } from "../studio/StudioLinks";
 
 export function ServicePage({ service }: { service: Service }) {
-  const { language, content } = useLanguage();
+  const { localize, content } = useLanguage();
   const t = useCopy();
-  const copy = service[language];
+  const copy = localize(service);
   return (
     <article className="studio-wrap inner-page">
       <Link href="/#servizi" className="back">
         <ArrowLeft aria-hidden="true" />
         {content.nav.services}
       </Link>
-      <h1>{service.name}.</h1>
+      <h1>{t(service.name, service.name)}.</h1>
       <div className="split service-intro">
         <div>
           <p className="intro-text">{copy.pitch}</p>
@@ -46,7 +46,7 @@ export function ServicePage({ service }: { service: Service }) {
                   key={item.slug}
                   href={toolUrl(item.slug)}
                 >
-                  {t("Prova", "Try")} · {item[language]}
+                  {t("Prova", "Try")} · {localize(item)}
                   <ArrowUpRight aria-hidden="true" />
                 </Link>
               ))}

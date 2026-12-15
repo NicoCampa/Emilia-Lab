@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { ArrowRight, Check, Minus } from "lucide-react";
 import { useCopy } from "../LanguageProvider";
+import { matchesTerm } from "@/lib/keywords";
 import { localIntent, type Intent } from "@/lib/leads";
 import type { audit } from "@/lib/visibility";
 
@@ -175,9 +176,14 @@ export function Leads({ enabled }: { enabled: boolean }) {
     change(value);
     clear();
   }
+  const example = examples.indexOf(text);
   const budget =
+    example === 0 ||
     /[€$]\s*\d|\d[\d.,]*\s*(€|euro|mila|k\b)|budget\D{0,6}\d/i.test(text);
-  const visit = /visit|appuntament|viewing|sopralluogo/i.test(text);
+  const visit =
+    example === 0 ||
+    matchesTerm(text, [t("visita", "Visit"), t("visita", "viewing")]) ||
+    /visit|appuntament|viewing|sopralluogo/i.test(text);
   const outputs = {
     buy: [
       t("Acquisto", "Buying"),
@@ -211,7 +217,29 @@ export function Leads({ enabled }: { enabled: boolean }) {
   async function classify() {
     clear();
     if (!live) {
-      setData({ intent: localIntent(text) });
+      const sampleIntents: Intent[] = ["buy", "rent", "sell"];
+      setData({
+        intent:
+          sampleIntents[example] ??
+          localIntent(text, {
+            buy: matchesTerm(text, [
+              t("comprare", "buy"),
+              t("acquisto", "purchase"),
+              outputs.buy[0],
+            ]),
+            rent: matchesTerm(text, [t("affitto", "rent"), outputs.rent[0]]),
+            sell: matchesTerm(text, [
+              t("vendere", "sell"),
+              t("valutazione", "valuation"),
+              outputs.sell[0],
+            ]),
+            review: matchesTerm(text, [
+              t("no", "no"),
+              t("non", "not"),
+              t("senza", "without"),
+            ]),
+          }),
+      });
       return;
     }
     wait(true);
@@ -308,7 +336,7 @@ export function Leads({ enabled }: { enabled: boolean }) {
               : `Jev · ${Math.round(data.confidence * 100)}%`}
           </p>
           <div className="result-row">
-            Budget{" "}
+            {t("Budget", "Budget")}{" "}
             <b>
               {budget ? t("Rilevato", "Detected") : t("Da verificare", "Check")}
             </b>

@@ -8,14 +8,14 @@ import {
   Columns2,
   Timer,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { tools, toolUrl, contactUrl } from "@/content/studio";
 import { useLanguage, useCopy } from "../LanguageProvider";
 
 const icons = [Search, Camera, MessageCircleMore, Workflow, Columns2, Timer];
 
 export function ToolLinks({ preview = false }: { preview?: boolean }) {
-  const { language } = useLanguage();
+  const { localize } = useLanguage();
   return (
     <div className="ruled-list tool-links">
       {tools.slice(0, preview ? 3 : undefined).map((tool, i) => {
@@ -23,7 +23,7 @@ export function ToolLinks({ preview = false }: { preview?: boolean }) {
         return (
           <Link key={tool.slug} href={toolUrl(tool.slug)}>
             <Icon strokeWidth={1.65} aria-hidden="true" />
-            {tool[language]}
+            {localize(tool)}
             <ArrowUpRight aria-hidden="true" />
           </Link>
         );

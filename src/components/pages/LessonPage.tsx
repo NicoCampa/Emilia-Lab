@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,16 +10,18 @@ import {
   Play,
 } from "lucide-react";
 import { useRef, useState } from "react";
-import { getLesson, lessons } from "@/content/lessons";
+import { lessons } from "@/content/lessons";
 import { useLearningProgress } from "@/hooks/useLearningProgress";
 import { Button } from "../Button";
 import { useLanguage } from "../LanguageProvider";
 
 export function LessonPage({ slug }: { slug: string }) {
-  const { content, language } = useLanguage();
-  const lesson = getLesson(slug, language)!;
+  const { content, localize, t } = useLanguage();
+
   const copy = content.lesson;
   const index = lessons.findIndex((item) => item.slug === slug);
+  const lesson = lessons[index];
+  const lessonCopy = localize(lesson);
   const { complete } = useLearningProgress();
   const [step, setStep] = useState(0);
   const [variant, setVariant] = useState(0);
@@ -35,7 +37,7 @@ export function LessonPage({ slug }: { slug: string }) {
     setFinished(true);
     requestAnimationFrame(() => stage.current?.focus({ preventScroll: false }));
   }
-  const practice = lesson.copy.variants[variant];
+  const practice = lessonCopy.variants[variant];
   const next = lessons[index + 1];
   return (
     <div className="lesson-page">
@@ -55,7 +57,7 @@ export function LessonPage({ slug }: { slug: string }) {
                   aria-current={slug === item.slug ? "page" : undefined}
                 >
                   <span>{`0${position + 1}`}</span>
-                  {item[language].title}
+                  {localize(item).title}
                 </Link>
               ))}
             </nav>
@@ -70,7 +72,7 @@ export function LessonPage({ slug }: { slug: string }) {
                 {lesson.duration} {content.learn.minutes} · {content.learn.free}
               </span>
             </div>
-            <h1>{lesson.copy.title}</h1>
+            <h1>{lessonCopy.title}</h1>
             <ol className="lesson-steps" aria-label={copy.progress}>
               {copy.steps.map((label, position) => (
                 <li
@@ -114,7 +116,7 @@ export function LessonPage({ slug }: { slug: string }) {
                     <Lightbulb size={21} aria-hidden="true" />
                     <div>
                       <strong>{copy.takeaway}</strong>
-                      <p>{lesson.copy.takeaway}</p>
+                      <p>{lessonCopy.takeaway}</p>
                     </div>
                   </div>
                   <Button href={next ? `/learn/${next.slug}` : "/learn"}>
@@ -126,15 +128,15 @@ export function LessonPage({ slug }: { slug: string }) {
                   {step === 0 ? (
                     <div className="lesson-explanation">
                       <span className="section-label">{copy.read}</span>
-                      <h2>{lesson.copy.description}</h2>
-                      {lesson.copy.paragraphs.map((paragraph) => (
+                      <h2>{lessonCopy.description}</h2>
+                      {lessonCopy.paragraphs.map((paragraph) => (
                         <p key={paragraph}>{paragraph}</p>
                       ))}
                       <div className="takeaway-box">
                         <Lightbulb size={21} aria-hidden="true" />
                         <div>
                           <strong>{copy.takeaway}</strong>
-                          <p>{lesson.copy.takeaway}</p>
+                          <p>{lessonCopy.takeaway}</p>
                         </div>
                       </div>
                     </div>
@@ -142,13 +144,13 @@ export function LessonPage({ slug }: { slug: string }) {
                   {step === 1 ? (
                     <div className="lesson-practice">
                       <span className="section-label">{copy.experiment}</span>
-                      <h2>{lesson.copy.practiceTitle}</h2>
+                      <h2>{lessonCopy.practiceTitle}</h2>
                       <div
                         className="segmented-control"
                         role="group"
                         aria-label={copy.experiment}
                       >
-                        {lesson.copy.variants.map((item, position) => (
+                        {lessonCopy.variants.map((item, position) => (
                           <button
                             type="button"
                             key={position}
@@ -160,7 +162,7 @@ export function LessonPage({ slug }: { slug: string }) {
                         ))}
                       </div>
                       <div className="practice-prompt">
-                        <span>Prompt</span>
+                        <span>{t("Prompt", "AI prompt")}</span>
                         <p>{practice.prompt}</p>
                       </div>
                       <div className="practice-response" aria-live="polite">
@@ -177,13 +179,13 @@ export function LessonPage({ slug }: { slug: string }) {
                   {step === 2 ? (
                     <div className="lesson-quiz">
                       <span className="section-label">{copy.quiz}</span>
-                      <h2>{lesson.copy.question}</h2>
+                      <h2>{lessonCopy.question}</h2>
                       <div
                         className="quiz-answers"
                         role="group"
-                        aria-label={lesson.copy.question}
+                        aria-label={lessonCopy.question}
                       >
-                        {lesson.copy.answers.map((option, position) => (
+                        {lessonCopy.answers.map((option, position) => (
                           <button
                             type="button"
                             key={position}
@@ -218,7 +220,7 @@ export function LessonPage({ slug }: { slug: string }) {
                               ? copy.correct
                               : copy.retry}
                           </strong>
-                          <p>{lesson.copy.feedback[answer]}</p>
+                          <p>{lessonCopy.feedback[answer]}</p>
                         </div>
                       ) : (
                         <p className="quiz-hint">{copy.choose}</p>

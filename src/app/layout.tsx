@@ -3,7 +3,7 @@ import { Manrope, Instrument_Serif } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { Navbar } from "@/components/Navbar";
-import { siteContent } from "@/content/site";
+import { pageCopy } from "@/lib/catalog";
 import "./globals.css";
 import "./studio.css";
 
@@ -23,27 +23,27 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://emilia-lab.vercel.app"),
-  title: siteContent.it.meta.title,
-  description: siteContent.it.meta.description,
   icons: {
     icon: "/emilia-logo.png",
     apple: "/emilia-logo.png",
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { locale, catalog } = await pageCopy();
   return (
     <html
-      lang="it"
+      lang={locale}
+      dir={locale === "yi" ? "rtl" : "ltr"}
       className={`${manrope.variable} ${serif.variable}`}
       data-scroll-behavior="smooth"
     >
       <body>
-        <LanguageProvider>
+        <LanguageProvider locale={locale} catalog={catalog}>
           <Navbar />
           <main id="main-content" tabIndex={-1}>
             {children}

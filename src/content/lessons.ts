@@ -1,5 +1,3 @@
-import type { Language } from "./site";
-
 type LessonCopy = {
   title: string;
   description: string;
@@ -279,8 +277,3 @@ export const lessons: Lesson[] = [
     },
   },
 ];
-
-export function getLesson(slug: string, language: Language) {
-  const lesson = lessons.find((item) => item.slug === slug);
-  return lesson ? { ...lesson, copy: lesson[language] } : undefined;
-}

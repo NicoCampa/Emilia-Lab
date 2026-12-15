@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { services, serviceUrl, tools } from "@/content/studio";
 import { useCopy, useLanguage } from "../LanguageProvider";
@@ -14,7 +14,7 @@ export function ToolPage({
   tool: (typeof tools)[number];
   enabled: boolean;
 }) {
-  const { language, content } = useLanguage();
+  const { locale, localize, content } = useLanguage();
   const t = useCopy();
   const service = services.find((s) => s.slug === tool.service)!;
   const demos = {
@@ -32,12 +32,12 @@ export function ToolPage({
         {content.nav.lab}
       </Link>
       <div className="tool-layout">
-        <h1>{tool[language]}.</h1>
-        <div className="demo-area" key={language}>
+        <h1>{localize(tool)}.</h1>
+        <div className="demo-area" key={locale}>
           {demos[tool.slug]}
         </div>
         <Link href={serviceUrl(service.slug)} className="line-link">
-          {t("Scopri", "Explore")} {service.name}
+          {t("Scopri", "Explore")} {t(service.name, service.name)}
           <ArrowUpRight aria-hidden="true" />
         </Link>
       </div>

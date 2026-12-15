@@ -1,17 +1,23 @@
+import type { Translate } from "./locales";
 export type Language = "it" | "en";
 
-export const contactEmail = "nicolocampagnoli20@icloud.com";
+export const contactEmail = "nicolo@emilia-lab.com";
 export const firstLessonUrl = "/learn/il-potere-del-contesto";
 
-export function earlyAccessUrl(language: Language) {
-  const subject =
-    language === "it"
-      ? "Emilia Lab Academy — accesso anticipato"
-      : "Emilia Lab Academy — early access";
-  const body =
-    language === "it"
-      ? "Ciao Emilia Lab,\nvorrei sapere quando sarà disponibile Emilia Lab Academy.\n\nIl mio obiettivo con l’AI è: "
-      : "Hi Emilia Lab,\nI’d like to know when Emilia Lab Academy becomes available.\n\nMy goal with AI is: ";
+export function earlyAccessUrl(t: Translate) {
+  const subject = t(
+    "Emilia Lab Academy — accesso anticipato",
+    "Emilia Lab Academy — early access",
+  );
+  const body = [
+    t("Ciao Emilia Lab,", "Hi Emilia Lab,"),
+    t(
+      "Vorrei sapere quando sarà disponibile Emilia Lab Academy.",
+      "I’d like to know when Emilia Lab Academy becomes available.",
+    ),
+    "",
+    t("Il mio obiettivo con l’AI", "My goal with AI") + ": ",
+  ].join("\n");
   return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 

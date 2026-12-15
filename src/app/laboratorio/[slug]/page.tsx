@@ -1,3 +1,4 @@
+import { pageCopy } from "@/lib/catalog";
 import { notFound } from "next/navigation";
 import { tools, toolUrl } from "@/content/studio";
 import { ToolPage } from "@/components/pages/ToolPage";
@@ -9,19 +10,17 @@ async function getTool({ params }: Props) {
   if (!tool) notFound();
   return tool;
 }
-export function generateStaticParams() {
-  return tools.map(({ slug }) => ({ slug }));
-}
 export async function generateMetadata(props: Props) {
   const tool = await getTool(props);
-  return {
-    title: tool.it + " — Laboratorio Emilia Lab",
-    description:
-      "Prova lo strumento gratuito di Emilia Lab dedicato a " +
-      tool.it.toLowerCase() +
+  const { content, metadata, localize, t } = await pageCopy();
+  return metadata(
+    toolUrl(tool.slug),
+    localize(tool) + " — " + content.nav.lab + " Emilia Lab",
+    t("Sei strumenti da provare.", "Six tools to try.") +
+      " " +
+      localize(tool) +
       ".",
-    alternates: { canonical: toolUrl(tool.slug) },
-  };
+  );
 }
 export default async function Page(props: Props) {
   const tool = await getTool(props);

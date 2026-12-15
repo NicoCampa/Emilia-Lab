@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
 import { services, serviceUrl, toolUrl } from "@/content/studio";
@@ -10,6 +10,10 @@ import { ToolLinks } from "../studio/StudioLinks";
 
 function Landscapes() {
   const t = useCopy();
+  const [headline, accent] = t(
+    "L’AI per la tua\nimpresa.",
+    "AI for your\nbusiness.",
+  ).split("\n");
   const [slide, show] = useState(0);
   const scenes = [
     [
@@ -58,18 +62,13 @@ function Landscapes() {
       <div className="studio-wrap scene-inner">
         <div className="scene-copy">
           <h1>
-            {t("L’AI per la tua", "AI for your")}
-            <em>{t("impresa.", "business.")}</em>
+            {headline}
+            <em>{accent}</em>
           </h1>
           <p>
             {t(
-              "Creo siti web, contenuti e automazioni AI",
-              "I build websites, content and AI automations",
-            )}
-            <br />
-            {t(
-              "per aiutare la tua azienda a crescere.",
-              "to help your business grow.",
+              "Creo siti web, contenuti e automazioni AI\nper aiutare la tua azienda a crescere.",
+              "I build websites, content and AI automations to help your business grow.",
             )}
           </p>
           <Link href="#servizi" className="pill light">
@@ -112,7 +111,7 @@ function Landscapes() {
 
 export function HomePage() {
   const {
-    language,
+    localize,
     content: { nav },
   } = useLanguage();
   const t = useCopy();
@@ -137,8 +136,8 @@ export function HomePage() {
                 alt=""
               />
             </span>
-            <h3>{service.name}</h3>
-            <p>{service[language].summary}</p>
+            <h3>{t(service.name, service.name)}</h3>
+            <p>{localize(service).summary}</p>
             <ArrowUpRight aria-hidden="true" strokeWidth={1.4} />
           </Link>
         ))}
@@ -205,7 +204,7 @@ export function HomePage() {
       </section>
       <section className="academy-band">
         <div className="studio-wrap">
-          <h2>Academy.</h2>
+          <h2>{t("Academy", "Academy")}.</h2>
           <p>
             {t(
               "Lezioni gratuite, workshop e consulenza per il tuo team.",

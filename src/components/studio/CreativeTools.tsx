@@ -2,6 +2,7 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { ArrowUp, ArrowLeftRight, RotateCcw } from "lucide-react";
+import { matchesTerm } from "@/lib/keywords";
 import { useCopy } from "../LanguageProvider";
 
 export function Photography() {
@@ -134,7 +135,19 @@ export function Assistant() {
   function ask(message: string) {
     const question = message.trim();
     if (!question) return;
-    const answer = answers.findIndex(([pattern]) => pattern.test(question));
+    const terms = [
+      [t("check-in", "check-in"), t("arrivo", "arrival")],
+      [t("check-out", "check-out"), t("partenza", "departure")],
+      [t("colazione", "breakfast")],
+      [t("parcheggio", "parking")],
+      [t("animali", "pets"), t("cane", "dog"), t("gatto", "cat")],
+      [t("prezzo", "price"), t("prenotazione", "booking"), t("camera", "room")],
+    ];
+    let answer = answers.findIndex(([, label]) => label === question);
+    if (answer < 0)
+      answer = terms.findIndex((group) => matchesTerm(question, group));
+    if (answer < 0)
+      answer = answers.findIndex(([pattern]) => pattern.test(question));
     setHistory((h) => [...h.slice(-15), { question, answer }]);
     edit("");
   }

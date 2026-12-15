@@ -147,7 +147,7 @@ export const services: Service[] = [
         ],
         [
           "Voci e mercati",
-          "Adatto contenuti, sottotitoli, doppiaggio e voci narranti per i mercati italiano, inglese, tedesco e francese. Posso creare un personaggio digitale ricorrente per il brand.",
+          "Puoi richiedere testi, sottotitoli, doppiaggio e voci narranti in qualsiasi lingua europea. Prima della produzione verifichiamo insieme un campione per ogni lingua. Posso creare un personaggio digitale ricorrente per il brand.",
         ],
       ],
       packages: [
@@ -186,7 +186,7 @@ export const services: Service[] = [
         ],
         [
           "Voice and localization",
-          "I adapt copy, subtitles, dubbing and voiceovers for Italian, English, German and French. I can also create a recurring digital brand character.",
+          "You can request copy, subtitles, dubbing and voiceovers in any European language. We review a sample for each language before production. I can also create a recurring digital brand character.",
         ],
       ],
       packages: [
